@@ -59,6 +59,19 @@
 .ww-source-note{font-size:.875rem!important;line-height:1.6!important;color:#48636b}
 .ww-decision-table{font-size:1rem!important;margin:1rem 0}
 .ww-decision-table th,.ww-decision-table td{white-space:normal!important;text-align:left!important;vertical-align:top}
+.ww-demand{margin-top:1.5rem;border-top:1px solid var(--ww-line);padding-top:.15rem;scroll-margin-top:150px}
+.ww-guide .ww-demand-intro{font-size:.9375rem;margin:0 0 .85rem;color:var(--ww-muted);max-width:90ch}
+.ww-demand>.ww-mode{margin-bottom:.85rem}
+.ww-cause-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+.ww-cause-grid article{border-left:3px solid #80b8a7;padding-left:.9rem;min-width:0}
+.ww-cause-grid p{font-size:.9375rem}
+.ww-cause-grid p+p{margin-top:.65rem}
+.ww-worked-example{background:#edf5f1;border:1px solid var(--ww-line);border-radius:8px;padding:1rem;margin-bottom:1.2rem;font-size:.9375rem}
+.ww-worked-example p+p{margin-top:.6rem}
+.ww-demand-method{padding:.25rem 0 .75rem;border-bottom:1px solid var(--ww-line);font-size:.9375rem}
+.ww-demand-method p+p{margin-top:.7rem}
+.ww-demand>.ww-source-note{margin-top:.85rem}
+@media(max-width:900px){.ww-cause-grid{grid-template-columns:1fr}.ww-cause-grid article{padding:.25rem 0 .25rem .9rem}}
 @media(min-width:1100px){.ww-steps li:last-child{grid-column:3/5}}
 @media(max-width:900px){.ww-purpose-grid{grid-template-columns:1fr;gap:1.1rem;padding:1.25rem}.ww-horizon{border-left:0;border-top:1px solid var(--ww-line);padding:1rem 0 0}.ww-workflow{padding:0 1.25rem}.ww-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-question-heading{display:block}.ww-question-heading p{margin-top:.4rem}.ww-driver-map{grid-template-columns:1fr}}
 @media(max-width:540px){.ww-questions{grid-template-columns:1fr}.ww-steps{grid-template-columns:1fr}.ww-purpose-grid{padding:1.1rem}.ww-path-body{padding:1rem}.ww-workflow{padding:0 1.1rem}.ww-guide h2{font-size:1.5rem}.ww-question-heading h2{font-size:1.2rem}.ww-pathway>summary{padding:1rem}.ww-actions{gap:.3rem 1rem!important}}

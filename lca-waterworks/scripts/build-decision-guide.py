@@ -133,6 +133,55 @@ def walkthroughs(edition):
       ],
     }
 
+def demand_pathways(edition):
+    """Explanatory pathways only: do not supply or change model assumptions."""
+    base = '' if edition == 'javascript' else '../lca-waterworks/'
+    def control(fragment, label):
+        return link(fragment, label) if edition == 'javascript' else f'<a href="{base}#{fragment}">{label} in JavaScript</a>'
+    history = (f'Inspect {link("customer-history-chart", "Water-volume trends by class")} for the relevant published water service area.' if edition == 'javascript' else
+               'Inspect class volumes in <strong>06 Customers &amp; historical evidence</strong>.' if edition == 'powerbi' else
+               'Inspect class volumes in <strong>06 Customers and history</strong>.')
+    prepared = ('' if edition == 'javascript' else '<p class="ww-mode">This report can inspect history and compare prepared cases in 01 Overview and 03. The examples below are explanatory arithmetic, not additional prepared scenarios. Use the linked JavaScript controls for new assumptions; 07 records this report’s prepared settings.</p>')
+    return f'''<section class="ww-demand" id="demand-drivers" aria-labelledby="ww-demand-title">
+<div class="ww-question-heading"><h2 id="ww-demand-title">What drives water use?</h2><p>Ask what could cause the change before choosing a scenario.</p></div>
+<p class="ww-demand-intro">Follow a possible explanation through evidence, an explicit demand assumption and a business decision. These are hypotheses to investigate, not findings about LCA or a fitted demand forecast.</p>
+{prepared}<div class="ww-questions">
+<details class="ww-pathway" name="demand-pathway" id="industrial-demand-pathway"><summary>What could change industrial demand?</summary><div class="ww-path-body">
+<div class="ww-cause-grid">
+<article><h3>Activity and production mix</h3><p>Could customer orders, operating hours, a change in products, expansion, closure or a shutdown explain the change?</p><p><strong>Check:</strong> matched-period output, operating schedules and documented facility events alongside purchased water.</p><p><strong>Decision to investigate:</strong> revise the demand outlook, assess customer concentration, or review the timing of capacity investment.</p></article>
+<article><h3>Water per unit and supply mix</h3><p>Could process changes, cooling, reuse, leaks or a switch in water source change utility purchases while production stays steady or grows?</p><p><strong>Check:</strong> output and process-meter records; reconcile utility purchases, other supplies and reuse.</p><p><strong>Decision to investigate:</strong> distinguish efficiency gains from lost business before changing revenue or capacity assumptions.</p></article>
+<article><h3>Timing and recorded data</h3><p>Could an estimated meter read, a different billing period or a customer-class change explain the apparent movement?</p><p><strong>Check:</strong> actual versus estimated readings, service dates, classification changes and contract scope.</p><p><strong>Decision to investigate:</strong> correct the comparison or establish the event’s duration before extrapolating it.</p></article>
+</div>
+<div class="ww-worked-example"><h3>Illustrative example: more production, less purchased water</h3><p>If output rises <strong>10%</strong> and purchased process water per unit falls <strong>15%</strong>, that process’s purchases change by <strong>1.10 × 0.85 − 1 = −6.5%</strong>.</p><p>This is hypothetical arithmetic for one process. Reconcile ancillary uses, other facilities and the relevant receipt exposure before setting a model assumption. An efficiency change and a temporary shutdown can call for different forecasts and follow-up decisions.</p></div>
+<h3>Connect the investigation to a scenario</h3><ol class="ww-walkthrough">
+<li>{history} Verify geography, class definitions and period before interpreting a trend.</li>
+<li>Translate supported evidence into {control('industrialShock', 'Industrial usage shock')} and check {control('industrialShare', 'Industrial share of exposed usage')}. This share is a receipt-exposure proxy, not automatically the observed industrial share of gallons.</li>
+<li>Compare customer receipts, annual cash and coverage with Central. The shock changes only exposed usage and add-on receipts; fixed and nonretail receipts remain separate. Investigate contracts and avoidable costs separately: a demand change does not automatically reduce operating payments.</li>
+</ol><p class="ww-evidence"><strong>Time matters:</strong> the industrial shock is a level adjustment applied in every modeled year. It does not schedule a temporary shutdown or recovery. A dated event needs a separate time profile before it can be represented faithfully.</p>
+<div class="ww-actions"><a href="{base}model.html#decision-record">Record the hypothesis, evidence and decision</a></div>
+</div></details>
+<details class="ww-pathway" name="demand-pathway" id="residential-demand-pathway"><summary>What could change residential usage?</summary><div class="ww-path-body">
+<div class="ww-cause-grid">
+<article><h3>Accounts and occupancy</h3><p>Could new connections, housing development, vacancies or changing occupancy explain the pattern?</p><p><strong>Check:</strong> consistent active-account counts, connection dates and housing/occupancy evidence. Published units served, homes and billing accounts are not interchangeable.</p><p><strong>Decision to investigate:</strong> separate customer-base growth from changing use per account when reviewing revenue and service-capacity plans.</p></article>
+<article><h3>Use within the home</h3><p>Could household size, efficient fixtures, conservation, leaks or a response to prices explain changing use per account?</p><p><strong>Check:</strong> comparable meter-read periods, customer mix, tariff dates and documented program or repair changes.</p><p><strong>Decision to investigate:</strong> assess conservation, leak assistance or billing explanations before treating a trend as a lasting demand shift.</p></article>
+<article><h3>Weather and outdoor use</h3><p>Could heat, rainfall, irrigation or restrictions explain seasonal changes?</p><p><strong>Check:</strong> aligned monthly usage, local weather and restriction dates; compare similar accounts and seasons.</p><p><strong>Decision to investigate:</strong> build a weather-aware annual demand assumption. Peak-capacity and seasonal cash decisions need finer time resolution.</p></article>
+</div>
+<div class="ww-worked-example"><h3>Illustrative example: more accounts, less total use</h3><p>If active residential accounts rise <strong>2%</strong> while annual gallons per account fall <strong>3%</strong>, residential class volume changes by <strong>1.02 × 0.97 − 1 = −1.06%</strong>.</p><p>Combine class volumes on the same baseline, geography and period before choosing a division-level assumption. A residential percentage alone does not describe every customer. The result can inform separate fixed-receipt and usage-receipt sensitivities.</p></div>
+<h3>Connect the investigation to a scenario</h3><ol class="ww-walkthrough">
+<li>{history} Separate the number of accounts from gallons per account; investigate competing explanations with matched records.</li>
+<li>Use {control('customerGrowth', 'Exposed account growth')} for the supported change in the exposed fixed-receipt base. Use {control('volumeGrowth', 'Exposed total-volume growth')} for the reconciled exposed aggregate usage path, including the account effect once.</li>
+<li>Compare annual receipts, cash and coverage. Document whether the evidence supports a lasting trend, a seasonal explanation or an unresolved hypothesis before proposing a rate, conservation or capacity response.</li>
+</ol><p class="ww-evidence"><strong>Keep the scopes separate:</strong> changing {control('account-controls', 'the illustrative household account')} changes its bill only. It does not estimate residential-class demand or change the division’s demand assumptions.</p>
+<div class="ww-actions"><a href="{base}model.html#decision-record">Record the hypothesis, evidence and decision</a></div>
+</div></details></div>
+<details class="ww-demand-method"><summary>Translate causes into assumptions without counting an effect twice</summary>
+<p>Account growth adjusts exposed fixed receipts; total-volume growth adjusts exposed usage and add-on receipts. Include the account effect once in the aggregate volume estimate. If that estimate already includes an industrial change or price response, use either the combined estimate or the separate shock/elasticity controls for that effect. Applying both counts it twice. Reconcile the residual assumption to the model’s reference path.</p>
+<p>{control('elasticity', 'Volumetric price elasticity')} is an optional assumed sensitivity, not an estimated class-specific response. Aggregate gallons, historical class revenue shares and exposed receipts need a documented mapping; they are not interchangeable measures.</p>
+<p>Monthly operational evidence can support an annual assumption without turning this into a monthly financial model. Keep private account or facility records in a governed environment; this public demonstration uses public evidence and declared assumptions. <a href="{base}model.html#demand-assumptions">Read the demand-to-model mapping</a>.</p>
+</details>
+<p class="ww-source-note">General background: <a href="https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2">EPA on industrial water use and production efficiency</a>; <a href="https://www.epa.gov/watersense/when-its-hot">EPA on weather and outdoor use</a>. These explain mechanisms to investigate; they do not establish LCA-specific causes or change the model’s November 7, 2026 evidence cutoff.</p>
+</section>'''
+
 def render(edition):
     base = '' if edition == 'javascript' else '../lca-waterworks/'
     report = '#division-picker' if edition == 'javascript' else ('#report-title' if edition == 'powerbi' else '#tableau-report')
@@ -147,7 +196,7 @@ def render(edition):
 <dl class="ww-driver-map"><div><dt>Drivers to investigate</dt><dd>{q['drivers']}</dd></div><div><dt>Financial consequences</dt><dd>{q['consequences']}</dd></div><div><dt>Decisions informed</dt><dd>{q['decisions']}</dd></div></dl>
 <h3>Try this investigation</h3><ol class="ww-walkthrough">{walk}</ol>
 <div class="ww-evidence"><p><strong>Evidence to obtain:</strong> {q['evidence']}</p><p><strong>Interpretation:</strong> {q['limit']}</p></div>
-<div class="ww-actions">{action}<a href="{base}model.html#decision-record">Record the finding and next decision</a></div>
+<div class="ww-actions">{action}{'<a href="#demand-drivers">Explore what could cause a demand change</a>' if q['key'] in ('demand', 'rates') else ''}<a href="{base}model.html#decision-record">Record the finding and next decision</a></div>
 </div></details>''')
     return f'''{START}
 <section class="ww-guide" id="purpose" aria-labelledby="ww-purpose-title">
@@ -155,7 +204,7 @@ def render(edition):
 <div class="ww-purpose-copy"><p class="ww-kicker">Exploratory business intelligence &amp; decision support</p>
 <h2 id="ww-purpose-title">Understand the drivers. Test the choices.</h2>
 <p>This lab provides a starting point for investigating what drives costs, revenue and customer bills, then translating those questions into financial scenarios and business decisions. Use the evidence to form hypotheses, test assumptions and compare the consequences of possible actions.</p>
-<p class="ww-mode">{mode}</p><div class="ww-actions"><a href="#business-questions">Choose a business question</a><a href="{report}"{' data-ww-explore' if edition == 'javascript' else ''}>Go to {'the dashboard' if edition == 'javascript' else 'the report'}</a></div></div>
+<p class="ww-mode">{mode}</p><div class="ww-actions"><a href="#business-questions">Choose a business question</a><a href="#demand-drivers">What drives water use?</a><a href="{report}"{' data-ww-explore' if edition == 'javascript' else ''}>Go to {'the dashboard' if edition == 'javascript' else 'the report'}</a></div></div>
 <aside class="ww-horizon" aria-labelledby="ww-horizon-title"><h3 id="ww-horizon-title">Annual planning · 2027–2031</h3>
 <p>The financial model advances one year at a time, using the annual budget, capital schedules and historical evidence assembled for this demonstration. It does not resolve seasonality or cash shortfalls within a year. <strong>Monthly bill equivalents and quarterly invoice examples are not monthly or quarterly financial forecasts.</strong></p>
 <a href="{base}model.html#time-horizon">Why annual, what it misses, and data needed next</a></aside>
@@ -164,6 +213,7 @@ def render(edition):
 <p class="ww-loop">This is an iterative analytical workflow. A pattern suggests a question; it does not prove a cause. Monitoring describes the next evidence cycle, not a live data feed in this demonstration.</p></details></div>
 <div class="ww-question-heading" id="business-questions"><h2>Start with a business question</h2><p>Open a pathway for the drivers, report steps and decisions it can inform.</p></div>
 <div class="ww-questions">{''.join(questions)}</div>
+{demand_pathways(edition)}
 <p class="ww-footnote">Keep observed evidence, hypotheses, scenario assumptions and recommended actions distinct. <a href="{base}model.html#decision-record">Use a short decision record</a> to carry the analysis into a review. Evidence cutoff: November 7, 2026; the approved 2027 budget and proposed 2027 tariff inputs retain their stated status.</p>
 </section>
 {END}'''

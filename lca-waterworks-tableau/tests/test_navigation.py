@@ -68,7 +68,8 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(page.params['name'], 'WaterWorksOverviewandFinancing/01Overview')
         self.assertEqual(page.params['tabs'], 'yes')
         self.assertEqual(page.params['toolbar'], 'yes')
-        self.assertIn('Additional views are still planned', text)
+        self.assertNotIn('Additional views are still planned', text)
+        self.assertIn('10 dashboards + arithmetic audit', text)
 
 if __name__ == '__main__':
     unittest.main()

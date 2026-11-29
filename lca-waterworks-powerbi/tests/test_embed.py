@@ -58,7 +58,11 @@ class EmbedContract(unittest.TestCase):
         self.assertNotIn('Report connection pending', self.text)
 
     def test_no_host_engine_and_no_pending_noindex(self):
-        self.assertFalse(any(t == 'script' for t, _ in self.tags.items))
+        scripts = [a.get('src') for t, a in self.tags.items if t == 'script']
+        self.assertEqual(scripts, ['../lca-waterworks/decision-guide.js?v=20261129'])
+        guide = (ROOT / 'lca-waterworks' / 'decision-guide.js').read_text(encoding='utf-8')
+        self.assertNotIn('fetch(', guide)
+        self.assertNotIn('contentWindow', guide)
         self.assertFalse(any(t == 'meta' and a.get('name') == 'robots' and 'noindex' in a.get('content', '') for t, a in self.tags.items))
         self.assertNotIn('accessToken', self.text)
 

@@ -47,3 +47,10 @@ Use a static HTTP server to review locally; ES module and JSON loading are not s
 Preserve fund separation, exact source status, the original CIP snapshot, and the distinction between financial feasibility and legal authority. Do not treat the model's coverage proxy as an indenture calculation. Do not upload real ERP extracts, personal information, credentials, or nonpublic agreements to this public repository. Follow `AGENTS.md` and the staged worker briefs before extending the scope.
 
 The original user-facing project goal includes a later production model. That requires reviewed agreements, class-level cost allocation, reconciled internal data, validated cash and debt definitions, and an approved deployment inside LCA's systems. The demonstration is designed to make that work explicit and reusable.
+
+
+## Purpose and decision guidance — interface 0.4
+
+All three companion websites introduce the exploratory workflow, four business questions and annual time-resolution limits. Guidance is rendered statically by `scripts/build-decision-guide.py`; `--check` detects drift across the committed hosts. `decision-guide.js` stores only the optional disclosure preference and accesses no model data or provider frame. The model and data versions remain unchanged.
+
+The [model explanation](model.html#decision-record) contains a decision-record template and [annual scope](model.html#time-horizon). Follow the actual edition-specific controls: JavaScript recalculates assumptions; Power BI and Tableau compare prepared cases. Native purpose-page candidates are maintained outside this public repository and require native visual review before provider replacement. See [STATE.md](docs/STATE.md) for observed validation and publication status.

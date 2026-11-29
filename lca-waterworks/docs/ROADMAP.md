@@ -1,6 +1,16 @@
 # Staged delivery plan
 
-## Current milestone — expanded Tableau release published
+## Current milestone — decision guidance prepared, November 29, 2026
+
+The three website editions now explain the exploratory purpose, analytical workflow, four business questions, driver-to-decision pathways and annual-model limits. The JavaScript guide navigates into the existing tabs without changing assumptions; prepared-report guides use their actual page and selector semantics. Supporting documentation includes source-granularity requirements and a decision record. Native Power BI/Tableau presentation candidates add a purpose page while preserving the model and current default Overview.
+
+Available local and browser validation is complete as recorded in STATE.md. Next: owner review and website publication; native candidate opening/text-fit review before replacement of the existing provider reports. Keep numerical evidence, scenarios and all provider identities stable. Subannual modeling and causal driver decomposition remain evidence-dependent future work.
+
+## Shared guidance maintenance
+
+Edit `scripts/build-decision-guide.py`, regenerate the three committed host sections, and run its `--check` mode. Shared styling and disclosure preference are in `decision-guide.css` and `decision-guide.js`. Model methodology and source availability belong in the existing methodology/data guide, with the business-facing explanation in `model.html`. Avoid claiming that a new guide implements a new financial calculation.
+
+## Prior milestone — expanded Tableau release published
 
 The owner prioritized broad populated coverage before exhaustive refinement. T02a opened in Desktop with populated comparison and bill-detail views. November 16, 2026 owner screenshots show Overview and Customer bill detail inside the existing companion website, with expanded tab navigation. Publication is no longer pending. STATE.md records the verification boundary: not every hosted page or audit row has been inspected.
 

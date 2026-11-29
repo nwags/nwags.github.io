@@ -66,3 +66,10 @@ Official references:
 - https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web
 
 Run the dependency-free embed regression checks with `python -m unittest discover -s lca-waterworks-powerbi/tests -v`. The older v08 repair tool is retained for development history, not as the v09 publication path.
+
+
+## Decision guidance revision — November 29, 2026
+
+The host now explains the exploratory purpose, annual model and four edition-specific business investigations before the unchanged Microsoft embed. A shared presentation-only script remembers the workflow disclosure preference; it does not query the iframe, load financial inputs or run calculations. `01 Overview` holds the annual cash/coverage rows and comparison selector; `03 Compare prepared scenarios` uses its own comparison-case selector; `10 Audit & integration` holds the five-year summary and terminal obligations.
+
+A separate native v09 candidate adds a static `00 Purpose & decisions` page and an Overview pointer, with all semantic-model files unchanged. Its opening and text fit need Desktop review; it has not replaced the published report. See the shared [project state](../lca-waterworks/docs/STATE.md).

@@ -182,12 +182,23 @@ function renderRules(){
  $('city-rule-table').innerHTML=table(['City core proxy',...data.years],[['CPI input',...citySettings.cpi.map(v=>pct(v,1))],['CPI + 2.5-point ceiling',...city.rows.map(r=>pct(r.cityCeiling,2))],['Modeled core growth proxy',...city.rows.map(r=>pct(r.coreGrowth,2))],['Ceiling exceeded',...city.rows.map(r=>r.ceilingExceeded?'Yes':'No')]]);
 }
 function setTab(id,focus=false){currentTab=id;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===id;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;if(active&&focus)b.focus();});document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==`panel-${id}`);if(id==='customers')renderCustomers();if(id==='capital')renderCapital();}
+function revealGuidanceTarget(fragment,focus=false){
+ let id;try{id=decodeURIComponent(fragment.replace(/^#/,''));}catch{return;}
+ const target=document.getElementById(id);if(!target)return;
+ const panel=target.closest('[role=tabpanel]');if(panel)setTab(panel.id.replace('panel-',''));
+ for(let ancestor=target.parentElement;ancestor;ancestor=ancestor.parentElement){if(ancestor.tagName==='DETAILS')ancestor.open=true;}
+ if(focus&&!target.matches('a,button,input,select,textarea,summary,[tabindex]'))target.setAttribute('tabindex','-1');
+ if(focus)target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start',behavior:'instant'});
+}
 function custom(){activePreset='custom';optimizerMessage='';}
 function loadPreset(id){const p=scenario(id);if(!p)return;settings={...structuredClone(p.settings),...household()};activePreset=id==='saved'?'custom':id;optimizerMessage='';renderControls();refresh();}
 function switchFund(id){if(!data.funds[id])return;fundStates[settings.fundId]={settings:structuredClone(settings),activePreset,comparatorId,selected:[...selected]};const state=fundStates[id];settings=state?.settings??defaultSettings(data,id);activePreset=state?.activePreset??'central';comparatorId=state?.comparatorId??'central';selected=new Set(state?.selected??['central','plan','pressure','industry']);optimizerMessage='';$('customer-area').value=id==='city'?'city':'westernLehigh';renderDivisionPicker();renderControls();refresh();renderCustomers();}
 function download(filename,text,type='application/json'){const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function showMessage(message,error=false){$('app-message').hidden=false;$('app-message').className=`scenario-status ${error?'error':'warning'}`;$('app-message').textContent=message;}
 function bindEvents(){
+ document.addEventListener('click',e=>{const link=e.target.closest('a[data-ww-explore]');if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();history.replaceState(null,'',link.hash);revealGuidanceTarget(link.hash,true);});
+ window.addEventListener('hashchange',()=>revealGuidanceTarget(location.hash,true));
  $('division-picker').addEventListener('click',e=>{const b=e.target.closest('[data-fund]');if(b)switchFund(b.dataset.fund);});
  document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab);});
  document.querySelector('.tabbar').addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(document.activeElement);if(i<0)return;if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;setTab(tabs[n].dataset.tab,true);}});
@@ -213,5 +224,5 @@ try{
  const responses=await Promise.all(['data/baseline.json','data/tariffs.json','data/public-evidence.json','data/constraints.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw new Error(`Could not load ${url}: ${r.status}`);return r.json();}));
  data=responses[0];evidence=responses[2];
  data.tariffs=responses[1];ruleRows=responses[3].rules.map(r=>[r.name,r.scope,r.evidence,r.implementation,r.status,r.source]);settings=defaultSettings(data);
- bindEvents();renderDivisionPicker();renderControls();renderCapital();renderCustomers();refresh();$('loading-status').hidden=true;document.documentElement.dataset.ready='true';
+ bindEvents();renderDivisionPicker();renderControls();renderCapital();renderCustomers();refresh();$('loading-status').hidden=true;document.documentElement.dataset.ready='true';if(location.hash)revealGuidanceTarget(location.hash);
 }catch(err){$('loading-status').textContent=`Unable to load the dashboard: ${err.message}. Serve this directory over HTTP, or open the published site.`;console.error(err);}

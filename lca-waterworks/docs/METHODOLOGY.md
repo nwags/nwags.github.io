@@ -163,3 +163,20 @@ These scenarios are judgmental possibilities. No empirical probability of succes
 Exports contain schema 2.0, model 0.2.0, cutoff, exact `dataRevision` SHA-256 fingerprint, settings, assumptions, annual outputs, terminal exposures and source URLs. Import requires matching versions, cutoff and baseline fingerprint and recalculates results; older one-fund scenarios are not silently migrated. No AI service, server secret or production ERP is required. The synthetic connector remains a separate schema demonstration with its own supported fund scope; it is not evidence of production connectivity.
 
 The equations can be reproduced in Excel or a Power BI semantic model. Preserve signed cash categories, fund boundaries, proposed/adopted status, the project conflict, cents rounding and explicit assumptions before comparing outputs. [MODEL_REVIEW.md](MODEL_REVIEW.md) and [STATE.md](STATE.md) hold observed validation; this methodology does not claim checks that have not run.
+
+
+## Annual time resolution
+
+The financial engine advances in annual steps for 2027–2031, separately for each reporting division. The source snapshot assembles annual 2027 budget cash schedules, annual capital/financing schedules and selected annual historical evidence from the 2025 ACFR. This reflects the evidence assembled and the scope chosen for this demonstration; it does not establish that LCA lacks monthly or quarterly records.
+
+Scenario cash is evaluated at year end. Cash days divide year-end unrestricted cash by annual operating cash payments / 365; a reported minimum is the minimum across the five modeled annual values. Annual coverage and cash tests cannot establish within-year liquidity, seasonal demand, collection/payment lags or the timing of project invoices and grant reimbursements. There is no live actual-versus-plan monitoring feed.
+
+Bill calculations follow the selected tariff and illustrative account. A monthly bill equivalent is annualized bill / 12; quarterly invoice lines are account examples, not a quarterly financial ledger. Dividing annual flows by 12 or 4 would impose a timing assumption, not recover missing observations.
+
+A credible monthly or quarterly extension needs aligned billing/collections, usage and production, operating payments (including payroll and energy), opening cash, dated capital spending, grant receipts and debt/interest schedules. Preserve fund boundaries, distinguish cash from accruals, reconcile shorter periods to annual totals, model seasonal and timing effects, and validate against finance/operations records. See [the source-data scope](DATA_GUIDE.md#time-granularity-and-data-availability) and [the model explanation](../model.html#time-horizon).
+
+## From driver investigation to a business decision
+
+Use observed history to formulate hypotheses, then validate those hypotheses with suitable evidence before interpreting a scenario as support for a business action. Aggregate operating expense does not decompose energy prices, labor, production or efficiency. The industrial-demand control is an assumed receipt exposure and does not automatically model avoidable-cost savings. Historical service areas and reporting divisions are distinct.
+
+Compare a documented baseline with an isolated assumption where possible. Named stress cases can bundle changes: for example, Cost pressure combines operating-cost, capital-cost and investment-income changes. Evaluate the annual cash path and obligations after 2031 alongside the bill impact. Record the business objective, evidence, hypothesis, settings, consequences, proposed action, decision owner and follow-up using the [decision record](../model.html#decision-record). Arithmetic reconciliation, modeled financial feasibility and authority to implement remain separate.

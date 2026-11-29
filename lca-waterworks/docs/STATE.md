@@ -1,6 +1,52 @@
 # Project state
 
-## Current intent
+## Current intent — November 29, 2026
+
+- Repository: `nwags/nwags.github.io`; working branch: `work/lca-decision-guidance-20261129`.
+- Last verified publication baseline: `ab8069f9253707bc2cbb1215ee2ee887d8a22961` on `main`.
+- Milestone: explain purpose, driver investigation, decision pathways and annual time resolution across the three dashboard editions.
+- Higher-level purpose: make the independent analytical demonstration useful to someone starting from a business question, while keeping observed evidence, hypotheses, assumptions and proposed actions distinct.
+- JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
+- Preserve separate funds, all numerical inputs/calculations, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
+
+## Completed
+
+- Prominent shared purpose panel and visible annual-model explanation on all three website routes.
+- Expandable Observe / Investigate / Validate / Model / Evaluate / Decide / Monitor workflow; optional collapse preference remembered in browser storage.
+- Four business-question pathways map potential drivers to financial consequences, actual edition-specific controls, evidence needs and decisions: operating costs, industrial demand, rates/affordability and capital financing.
+- JavaScript guidance links reveal the appropriate dashboard tab, focus the destination and preserve the selected scenario. Direct fragment links into hidden tabs also work.
+- Contextual interpretation beside five JavaScript charts, plus prepared-report chart guidance on both host pages.
+- Model explanation, manual, methodology, data guide and portfolio description updated; a reusable decision-record template connects findings to owners, evidence, options and follow-up.
+- Native Power BI v09 and Tableau T02a candidates add `00 Purpose & decisions` after Overview plus an Overview pointer. Overview remains first/active, preserving the intended provider default routes. These are separate review candidates, not provider publications.
+
+## Verification observed
+
+- 38 existing model/chart tests passed; 6 Power BI and 12 Tableau host/navigation checks passed.
+- All 236 checked local links resolved; no duplicate HTML IDs or unresolved ARIA references in the six changed HTML pages. Shared generated guidance is current, JavaScript syntax checks and git whitespace checks pass.
+- Cloud-browser inspection of all three desktop host layouts. Three 390-pixel iframe viewports (375-pixel content width after scrollbar) showed no horizontal document overflow, including expanded guides. This is responsive browser verification, not physical-device testing.
+- A guided cost-history link selected Customers & trends, focused the chart and retained the chosen Industrial demand scenario; the return to Planning inputs retained it too. Mobile chart navigation also opened the correct tab. The workflow collapse preference survived reload and cross-edition navigation.
+- Native candidate structural checks: 16 Power BI changed/new JSON documents pass the public schemas; all 31 semantic-model files are byte-identical. Tableau preserves 19 Hyper extracts, 19 CSVs, 37 worksheets, 345 calculation elements and four parameters. Its comparative XSD result retains the single existing workbook-root diagnostic; no clean whole-workbook schema certificate is claimed.
+- Native package checksums and reproducible builder/validation are delivered separately. Vendor Desktop opening/rendering and replacement of either hosted report are UNVERIFIED / NOT PERFORMED.
+- Independent analytical review corrected exact control locations, bundled-stress interpretation and the different pages displaying cash, coverage and terminal debt. No mathematical recalibration was introduced.
+
+## Deviation
+
+A pre-existing Tableau navigation test still required the obsolete “Additional views are still planned” wording, contradicting the expanded live release and its other tests. It now rejects that stale wording. The Power BI host test now allows only the shared presentation script; the financial engine remains separate. Browser QA found an immediate-navigation race in remembering the disclosure state; synchronous preference saving resolved it.
+
+## Risks / open items
+
+- Annual results cannot establish seasonality or within-year liquidity. Monthly equivalents and quarterly invoice examples are not subannual financial forecasts. The documentation describes the assembled dataset, not the availability of every LCA record.
+- Aggregate historical expense and class trends suggest questions; they do not identify causal drivers or provide a cost-of-service study. Prepared reports cannot recalculate arbitrary assumptions.
+- The proposed native guides need a focused native opening/text-fit check before replacing the known-good published reports. Structural checks do not establish native rendering.
+- Public release remains subject to the owner's review. Keep the existing live reports and provider URLs stable while reviewing; reconcile hosted scope labels if the native guidance tabs are subsequently published.
+
+## State and next objective
+
+Implementation and available verification are complete; publication is pending review. Review the website change set and the native candidates, then merge/deploy the website and replace the provider reports when authorized. Preserve the November 7 model evidence cutoff. The prior release record below remains historical evidence, not a claim that the new candidate was opened or published.
+
+---
+
+## Prior release context
 
 - Repository `nwags/nwags.github.io`, branch `main`; publication-copy baseline `38bb76b6e0ed9c6e3656f5d64863fd730dea218c`.
 - Preserve three parallel public routes: `/lca-waterworks/`, `/lca-waterworks-powerbi/`, `/lca-waterworks-tableau/`.

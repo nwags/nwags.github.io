@@ -132,3 +132,12 @@ Named stresses and selectable scenario assumptions support decision exploration.
 Use **Export scenario** for a full settings snapshot and **Download table CSV** for annual results. Keep the JSON next to the CSV when reviewing outside the dashboard. CSV rows include model version and evidence cutoff, then numeric nominal-USD outputs, one row per year; rates are percentage points as displayed, `dscr` is a multiple, and `cashDays` is days. A JSON scenario is not a verified ERP import.
 
 The model is intentionally independent of ChatGPT. The formulas in [METHODOLOGY.md](METHODOLOGY.md) can be implemented in an Excel workbook, Power Query transformations and a Power BI semantic model. Match the same baseline reconciliation and financial invariant tests before comparing visual outputs. See [ERP_INTEGRATION.md](ERP_INTEGRATION.md) for canonical mappings and the production pathway.
+
+
+## Time granularity and data availability
+
+This demonstration uses an annual financial grain: the 2027 approved-budget cash schedules, 2027–2031 capital and financing schedules, and selected annual ACFR history for 2016–2025. The primary-document locators and scope differences above remain authoritative. A consistent monthly or quarterly financial/operating series has not been assembled or ingested here. This is a limitation of the dataset and model used, not a claim about every record held or published by LCA.
+
+Annual totals support annual scenario comparisons but do not reveal seasonal demand, collection lags, within-year cash troughs, or exact payment and reimbursement timing. Monthly bill equivalents and quarterly invoice examples concern the illustrated account and tariff; they are not subannual financial forecasts. Historical accrual operating expense remains distinct from modeled cash payments.
+
+For a subannual extension, obtain comparable-period customer billing and collections, usage/production, cost-category payments, payroll, energy prices and consumption, opening cash, dated project spending, grant receipts and complete debt-payment schedules. Record actual/budget/forecast status, fund, period, units, source, reconciliation and data-owner review. Align the periods and reconcile to annual evidence before modeling seasonality or liquidity. Do not manufacture monthly observations by simply dividing an annual total.

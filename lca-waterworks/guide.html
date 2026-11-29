@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="User manual for the independent three-division WaterWorks Rate Planning Lab: tariffs, scenarios, cash planning, capital and customer evidence."><title>User manual · WaterWorks Rate Planning Lab</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="site-notice.css?v=010">
-<link rel="stylesheet" href="decision-guide.css?v=20261129">
+<link rel="stylesheet" href="decision-guide.css?v=20261129-demand">
 </head>
 <body>
 <a class="skip-link" href="#manual">Skip to manual</a>
@@ -12,7 +12,7 @@
 <h1>Explore the plan, inspect the assumptions.</h1>
 <p>This guide explains five-year scenarios for <strong>Suburban Water, Suburban Wastewater, and City Division</strong>, covering 2027–2031. The public evidence cutoff is <strong>November 7, 2026, America/New_York</strong>. The financial model works separately within each division; selecting another division changes the operating boundary, tariff, receipt mix, capital plan, and financial starting point.</p>
 <div class="callout"><strong>Planning demonstration:</strong> 2027 customer tariffs remain proposed at this cutoff. Future prices, billing mixes, historical-trend blends, coverage targets, and agreement-change cases are disclosed assumptions. Passing the numerical tests does not establish an adopted rate, legal compliance, a grant award, or project/borrowing authorization.</div>
-<nav class="toc" aria-label="Contents"><a href="#decision-workflow">Business workflow</a><a href="model.html#time-horizon">Annual model limits</a><a href="#start">Quick start</a><a href="#tariffs">Tariffs and uplifts</a><a href="#drivers">Financial controls</a><a href="#results">Read results</a><a href="#financing">Financing charts</a><a href="glossary.html">Glossary</a><a href="#scenarios">Scenarios</a><a href="#optimize">Optimize</a><a href="#capital">Capital</a><a href="#customers">Customers</a><a href="#rules">Agreements</a><a href="#save">Save and export</a><a href="#connections">Data connections</a><a href="#guides">Associated guides</a></nav>
+<nav class="toc" aria-label="Contents"><a href="#decision-workflow">Business workflow</a><a href="#demand-investigation">Demand investigation</a><a href="model.html#time-horizon">Annual model limits</a><a href="#start">Quick start</a><a href="#tariffs">Tariffs and uplifts</a><a href="#drivers">Financial controls</a><a href="#results">Read results</a><a href="#financing">Financing charts</a><a href="glossary.html">Glossary</a><a href="#scenarios">Scenarios</a><a href="#optimize">Optimize</a><a href="#capital">Capital</a><a href="#customers">Customers</a><a href="#rules">Agreements</a><a href="#save">Save and export</a><a href="#connections">Data connections</a><a href="#guides">Associated guides</a></nav>
 
 <section id="decision-workflow"><h2>Start with the decision the analysis should inform.</h2>
 <p>The lab supports discovery and investigation as well as scenario comparison. Open a <a href="./#business-questions">business-question walkthrough</a> to connect potential drivers with the relevant evidence, controls and outcomes. Links within the JavaScript guide open the appropriate dashboard tab without changing the selected scenario.</p>
@@ -24,6 +24,11 @@
 <div class="ww-time-callout"><strong>Annual model, 2027–2031.</strong> The public-source snapshot used here is organized around annual financial and capital schedules. Monthly bill equivalents and quarterly invoice examples do not make the financial ledger monthly or quarterly. Seasonal demand, payment timing and within-year cash shortages require a more detailed dataset and model. <a href="model.html#time-horizon">Read the source basis and subannual data requirements</a>.</div>
 <p><strong>Choose the right edition:</strong> JavaScript recalculates editable assumptions and searches a finite rate-path family. Power BI and Tableau filter 33 prepared division/scenario cases for a fixed illustrative account. Follow the edition-specific walkthroughs on their host pages; the editable-control instructions below apply to JavaScript.</p></section>
 
+<section id="demand-investigation"><h2>Investigate what could cause a demand change.</h2>
+<p>Open <a href="./#demand-drivers">What drives water use?</a> for industrial and residential pathways. Each separates a possible explanation, records to check, an explicit scenario assumption and a decision to investigate. Industrial activity and water per unit can move differently; residential accounts and gallons per account can also move in opposite directions.</p>
+<p>Use the worked examples as arithmetic illustrations. Neither is an additional prepared case or an estimate of actual LCA behavior. Check metering periods, class definitions and service-area boundaries before combining evidence.</p>
+<ol><li>Start from a named baseline and save or export the settings.</li><li>Map supported account growth to exposed fixed receipts and reconciled aggregate volume to exposed usage/add-on receipts. Include account growth once in the volume estimate.</li><li>Choose either a combined volume assumption or separate industrial/price sensitivities for overlapping effects. The household calculator changes only an illustrative bill.</li><li>Compare annual receipts, cash and coverage; record the interpretation, competing explanations and next evidence to obtain.</li></ol>
+<p><a href="model.html#demand-assumptions">Read the control mapping and annual-event limitations</a>. Monthly evidence may help explain an annual trend without providing a monthly financial forecast.</p></section>
 <h2 id="start">1. Run your first scenario</h2>
 <ol>
 <li>Open the dashboard and select the division you want to analyze. Begin with the <strong>Central planning estimate</strong> preset.</li>

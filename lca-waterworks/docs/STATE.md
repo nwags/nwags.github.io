@@ -2,47 +2,49 @@
 
 ## Current intent — November 29, 2026
 
-- Repository: `nwags/nwags.github.io`; working branch: `work/lca-decision-guidance-20261129`.
-- Last verified publication baseline: `ab8069f9253707bc2cbb1215ee2ee887d8a22961` on `main`.
-- Milestone: explain purpose, driver investigation, decision pathways and annual time resolution across the three dashboard editions.
-- Higher-level purpose: make the independent analytical demonstration useful to someone starting from a business question, while keeping observed evidence, hypotheses, assumptions and proposed actions distinct.
-- JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
-- Preserve separate funds, all numerical inputs/calculations, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
+- Repository: `nwags/nwags.github.io`; working branch: `work/lca-demand-drivers-20261129`.
+- Last verified publication: `f5ea231443a7a44a94139ee44f9d56200536bb2d` on `main`, the owner’s merge of [PR #7](https://github.com/nwags/nwags.github.io/pull/7). [Pages deployment 46291808568](https://github.com/nwags/nwags.github.io/actions/runs/46291808568) succeeded; the purpose/annual-limit guidance is verified live on all three website routes.
+- Current milestone: add industrial and residential “what could cause this?” pathways that connect hypotheses, evidence, model assumptions and business decisions.
+- Higher-level purpose: help an analyst investigate the causes behind a demand assumption before interpreting its financial consequences.
+- JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; financial evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
+- Preserve separate funds, all numerical inputs/calculations, prepared cases, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
 
 ## Completed
 
-- Prominent shared purpose panel and visible annual-model explanation on all three website routes.
-- Expandable Observe / Investigate / Validate / Model / Evaluate / Decide / Monitor workflow; optional collapse preference remembered in browser storage.
-- Four business-question pathways map potential drivers to financial consequences, actual edition-specific controls, evidence needs and decisions: operating costs, industrial demand, rates/affordability and capital financing.
-- JavaScript guidance links reveal the appropriate dashboard tab, focus the destination and preserve the selected scenario. Direct fragment links into hidden tabs also work.
-- Contextual interpretation beside five JavaScript charts, plus prepared-report chart guidance on both host pages.
-- Model explanation, manual, methodology, data guide and portfolio description updated; a reusable decision-record template connects findings to owners, evidence, options and follow-up.
-- Native Power BI v09 and Tableau T02a candidates add `00 Purpose & decisions` after Overview plus an Overview pointer. Overview remains first/active, preserving the intended provider default routes. These are separate review candidates, not provider publications.
+- Shared **What drives water use?** section on all three website routes, linked from the purpose panel and relevant business questions.
+- Industrial pathway: customer activity/production mix, purchased water intensity/reuse/supply mix, and timing or recorded-data changes. Each links a hypothesis to evidence and a decision to investigate.
+- Residential pathway: active accounts/occupancy, use within the home, and weather/outdoor use. It separates customer-base growth from gallons per account.
+- Two explicitly hypothetical examples: 10% more output and 15% less purchased process water per unit give −6.5% for that process; 2% more residential accounts and 3% lower use per account give −1.06% residential class volume.
+- Edition-specific links to existing JavaScript controls and native report pages. Prepared BI reports do not claim to calculate either new example.
+- Clear rules for matching class/geographic scope, mapping gallons to receipt exposure, counting each demand effect once, and keeping illustrative household bills separate from division receipts.
+- Model explanation, manual, data guide and methodology explain the demand-to-assumption mapping and annual timing limits. EPA background supports general mechanisms without changing LCA evidence or the financial cutoff.
+- Native V2 candidates preserve Overview as first/active and add **00 Purpose & decisions** plus **00 Demand drivers**. The prior purpose-only candidates remain fallback artifacts.
 
 ## Verification observed
 
-- 38 existing model/chart tests passed; 6 Power BI and 12 Tableau host/navigation checks passed.
-- All 236 checked local links resolved; no duplicate HTML IDs or unresolved ARIA references in the six changed HTML pages. Shared generated guidance is current, JavaScript syntax checks and git whitespace checks pass.
-- Cloud-browser inspection of all three desktop host layouts. Three 390-pixel iframe viewports (375-pixel content width after scrollbar) showed no horizontal document overflow, including expanded guides. This is responsive browser verification, not physical-device testing.
-- A guided cost-history link selected Customers & trends, focused the chart and retained the chosen Industrial demand scenario; the return to Planning inputs retained it too. Mobile chart navigation also opened the correct tab. The workflow collapse preference survived reload and cross-edition navigation.
-- Native candidate structural checks: 16 Power BI changed/new JSON documents pass the public schemas; all 31 semantic-model files are byte-identical. Tableau preserves 19 Hyper extracts, 19 CSVs, 37 worksheets, 345 calculation elements and four parameters. Its comparative XSD result retains the single existing workbook-root diagnostic; no clean whole-workbook schema certificate is claimed.
-- Native package checksums and reproducible builder/validation are delivered separately. Vendor Desktop opening/rendering and replacement of either hosted report are UNVERIFIED / NOT PERFORMED.
-- Independent analytical review corrected exact control locations, bundled-stress interpretation and the different pages displaying cash, coverage and terminal debt. No mathematical recalibration was introduced.
+- This follow-up: 6 Power BI and 12 Tableau host/navigation tests passed. Shared generation `--check`, whitespace checks and an independent review of 153 local HTML/Markdown fragments passed; dynamic control IDs were checked against the application.
+- Browser: industrial guidance inspected at desktop width; expanded residential guides inspected in three 390-pixel iframe viewports. All three documents had 375-pixel content/scroll widths, with stacked cause cards and no horizontal document overflow. This is browser viewport verification, not a physical-device test.
+- Browser: Industrial share, Water-volume trends, Exposed total-volume growth and Volumetric price elasticity links selected the correct view/control, opened containing disclosures and preserved the selected Industrial demand scenario. A full-page Power BI-to-JavaScript link opened the volume control via its initial fragment.
+- Financial engine, app/navigation module, chart module, numerical data and Tableau loader are byte-unchanged from the published baseline. The 38 financial/model/chart passes recorded for PR #7 remain prior validation; no new financial test run is claimed for this explanatory follow-up.
+- Native V2: 29 changed/added Power BI JSON files pass vendor schemas; all 31 semantic-model files remain byte-identical. Tableau preserves all 19 Hyper extracts, 19 CSVs, 37 worksheets, 345 calculation elements and four parameters. The comparative XSD check retains the same existing workbook-root diagnostic.
+- Native archives pass integrity checks and reproduce byte-for-byte. Static text/layout checks are separate from native application rendering, which remains UNVERIFIED. Provider replacement was NOT PERFORMED.
+- Independent analytical review checked hypothesis framing, both calculations, receipt scope, annual timing, actual control/page names and the two general EPA references.
 
 ## Deviation
 
-A pre-existing Tableau navigation test still required the obsolete “Additional views are still planned” wording, contradicting the expanded live release and its other tests. It now rejects that stale wording. The Power BI host test now allows only the shared presentation script; the financial engine remains separate. Browser QA found an immediate-navigation race in remembering the disclosure state; synchronous preference saving resolved it.
+The published PR #7 guidance explained the financial effect of demand changes more fully than their possible causes. This follow-up adds the missing investigative layer. It introduces no causal estimator, customer-class forecasting engine, new prepared scenario or change to the annual equations. Native guides use a second page so the new material does not crowd the purpose guide.
 
 ## Risks / open items
 
-- Annual results cannot establish seasonality or within-year liquidity. Monthly equivalents and quarterly invoice examples are not subannual financial forecasts. The documentation describes the assembled dataset, not the availability of every LCA record.
-- Aggregate historical expense and class trends suggest questions; they do not identify causal drivers or provide a cost-of-service study. Prepared reports cannot recalculate arbitrary assumptions.
-- The proposed native guides need a focused native opening/text-fit check before replacing the known-good published reports. Structural checks do not establish native rendering.
-- Public release remains subject to the owner's review. Keep the existing live reports and provider URLs stable while reviewing; reconcile hosted scope labels if the native guidance tabs are subsequently published.
+- Hypotheses are not measured LCA causes. Class volumes, historical revenue shares and modeled receipt exposure have different denominators.
+- Industrial shock is a level factor repeated in every modeled year; a dated shutdown/recovery needs a different time profile. Monthly operating evidence can support an annual assumption without providing a monthly financial forecast.
+- The analyst must include account growth once in an aggregate volume estimate and avoid applying an industrial or price effect through both that estimate and a separate control.
+- Native Desktop opening/text-fit review is deferred at the owner’s request. Structural checks do not establish native rendering.
+- PR #7 remains live. The demand-driver follow-up is prepared for owner review; provider identities stay stable. Reconcile host scope/page-count labels when native V2 reports are eventually published.
 
 ## State and next objective
 
-Implementation and available verification are complete; publication is pending review. Review the website change set and the native candidates, then merge/deploy the website and replace the provider reports when authorized. Preserve the November 7 model evidence cutoff. The prior release record below remains historical evidence, not a claim that the new candidate was opened or published.
+**Demand-driver implementation ready for review; publication pending.** Review and merge the website follow-up. Resume the deferred native opening/visual review, then replace provider reports only after successful review and authorization. Preserve the November 7 model evidence cutoff and known-good native source files.
 
 ---
 

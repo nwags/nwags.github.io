@@ -1,10 +1,10 @@
 # Staged delivery plan
 
-## Current milestone — decision guidance prepared, November 29, 2026
+## Current milestone — underlying demand guidance prepared, November 29, 2026
 
-The three website editions now explain the exploratory purpose, analytical workflow, four business questions, driver-to-decision pathways and annual-model limits. The JavaScript guide navigates into the existing tabs without changing assumptions; prepared-report guides use their actual page and selector semantics. Supporting documentation includes source-granularity requirements and a decision record. Native Power BI/Tableau presentation candidates add a purpose page while preserving the model and current default Overview.
+PR #7 was merged by the owner and its purpose, workflow and annual-limit guidance is verified live on all three website routes. The current follow-up adds **What drives water use?** with industrial and residential hypotheses, evidence checks, business decisions and two clearly hypothetical examples. Control mapping preserves account/volume scope and counts each effect once. General EPA background is distinct from the retained LCA evidence cutoff.
 
-Available local and browser validation is complete as recorded in STATE.md. Next: owner review and website publication; native candidate opening/text-fit review before replacement of the existing provider reports. Keep numerical evidence, scenarios and all provider identities stable. Subannual modeling and causal driver decomposition remain evidence-dependent future work.
+Website implementation and focused validation are complete as recorded in STATE.md. Next: owner review and publication of this follow-up. Native V2 candidates contain both Purpose and Demand drivers pages; Desktop review is deferred at the owner’s request. Keep numerical evidence, scenarios and provider identities stable. Causal estimation, class-level demand forecasting, dated operational events and subannual cash modeling remain evidence-dependent future work.
 
 ## Shared guidance maintenance
 

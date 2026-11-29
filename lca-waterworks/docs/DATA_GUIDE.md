@@ -106,6 +106,26 @@ City class labels include Industrial, Commercial/Institutional, Residential, Use
 
 The public October 26 packet's included rate-study discussion describes prior consulting work and the need for another rate study. Published capital planning is therefore not a substitute for current class cost allocation. See [MODEL_COMPARISON.md](MODEL_COMPARISON.md).
 
+## Evidence for underlying demand drivers
+
+The shared **What drives water use?** pathways describe hypotheses to investigate, not measured LCA causes. Match class, service area, meter-read period, units and actual/estimated status before relating records. Published units served, homes, connections and billing accounts are not interchangeable.
+
+| Hypothesis | Evidence to compare | Decision the evidence could inform |
+| --- | --- | --- |
+| Industrial activity or product mix changed | Purchased-water records aligned with output, operating hours, facility events and documented production mix | Demand outlook, concentration exposure and capacity timing |
+| Industrial water intensity or supply changed | Process-level water per unit; purchased/other supply and reuse balance; cooling, repair or process changes | Distinguish efficiency from lost activity; revise the appropriate exposure assumption |
+| Residential customer base changed | Comparable active-account counts, connection/service dates and housing/occupancy evidence | Separate account growth from usage intensity in receipts and service planning |
+| Residential use per account changed | Matched usage, customer mix, tariff/program/repair dates, local weather, irrigation and restrictions | Investigate conservation, leaks, price response or weather-aware demand assumptions |
+| The apparent change is a record or boundary effect | Actual versus estimated reads, billing-period lengths, reclassifications and geography changes | Correct the comparison before extrapolating or proposing an intervention |
+
+Use governed records for analysis and approved de-identified aggregates for any public demonstration. No customer-level or facility-confidential records are added to this repository. Public announcements can establish an event to investigate; they do not alone quantify a customer's water response. Keep correlations, plausible mechanisms and supported causal conclusions distinct.
+
+Combine class volumes using the same baseline geography and period before choosing an exposed aggregate volume assumption. Do not substitute a residential percentage for the whole division. Reconcile aggregate gallons with the model's receipt-exposure scope; a volume share is not automatically a revenue share. Include account growth once in total volume, and exclude effects already represented by a separate industrial shock or price-response setting. See [the control mapping](../model.html#demand-assumptions).
+
+Monthly usage and operational records can help distinguish seasonality or a dated event before selecting an annual assumption. They do not change the current annual financial ledger into a monthly cash forecast. The industrial shock repeats one level adjustment across all modeled years and cannot schedule a shutdown/recovery.
+
+General background: [EPA Lean & Water Toolkit, Chapter 2](https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2) distinguishes production from water intensity and explains facility water uses; [EPA WaterSense: When it's Hot](https://www.epa.gov/watersense/when-its-hot) describes weather and outdoor use. These sources support investigation design, not LCA-specific estimates. The financial evidence cutoff remains November 7, 2026.
+
 ## How to use priors responsibly
 
 For each uncertain driver, store the parameter, unit, central assumption, plausible range, source or judgement, applicable period, dependencies, reviewer and validation status. Start with deterministic scenarios when the data do not support a distribution. A range is not a 90% interval unless there is a defensible probability model behind it.

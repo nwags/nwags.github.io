@@ -16,6 +16,12 @@
 .ww-horizon a{display:inline-block;margin-top:.65rem;font-size:.875rem;font-weight:650}
 .ww-guide .ww-actions{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem;margin-top:1rem;font-size:.9375rem;font-weight:650}
 .ww-guide .ww-actions a{min-height:32px;display:inline-flex;align-items:center}
+.ww-executive-guide{display:grid;grid-template-columns:1fr auto;gap:.55rem 1.25rem;align-items:center;margin:0 1.75rem 1.25rem;padding:.9rem 1rem;background:#edf5f1;border:1px solid var(--ww-line);border-left:4px solid #0b756c;border-radius:8px}
+.ww-executive-guide h3{margin-bottom:.3rem}
+.ww-executive-guide p{font-size:.9375rem}
+.ww-executive-guide>a{display:inline-flex;align-items:center;min-height:36px;font-size:.9375rem;font-weight:750}
+@media(max-width:900px){.ww-executive-guide{margin-inline:1.25rem}}
+@media(max-width:620px){.ww-executive-guide{grid-template-columns:1fr;gap:.2rem;margin-inline:1.1rem}}
 .ww-workflow{border-top:1px solid var(--ww-line);padding:0 1.75rem}
 .ww-guide summary{cursor:pointer;font-size:1rem;font-weight:650;margin:0;padding:.85rem 0;color:var(--ww-ink)}
 .ww-guide summary::marker{color:var(--ww-teal)}

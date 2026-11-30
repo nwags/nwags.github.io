@@ -1,6 +1,43 @@
 # Project state
 
-## Current intent — November 30, 2026
+## Current milestone — executive implementation guide, November 30, 2026
+
+### Intent
+
+Repository `nwags/nwags.github.io`; branch `work/lca-executive-guide-20261130`; baseline `76a2e0da3297166f18bc170cb525b0f2fbc5787d` (merged PR #9). The owner requested guidance across all three editions and clarified the audience: **decision support for the executive team** on creating and implementing metrics, procedures, responsibilities, resources and reviews that make strategy real for employees. This is an executive implementation guide, not an employee handbook or an actual performance scorecard.
+
+### Completed
+
+- Shared source `content/executive-guide.json` generates a complete `strategy.html` companion and a prominent executive-guide link on all three edition hosts. It distinguishes six long-term priorities from the seven initiative areas and 34 targets reported on July 13, 2026.
+- Six priority cards reference adopted-plan strategies. A worked customer-responsiveness pilot starts with strategy 15 and the priority's complaints-per-1,000-accounts measure, then proposes owners, evidence, procedures, resources, review and employee feedback. Examples and connections are explicitly proposals, not an official crosswalk or reported LCA performance.
+- The sample due-action measure defines its cohort, scoring due date, reporting cutoff, verification, reschedules and backlog. The guide includes a printable implementation charter and an electricity-cost example with the actual annual control limits.
+- Three static guide pages were added to separate Power BI and Tableau V4 candidates: **00 Strategy to execution**, **00 Metrics & routines**, **00 Pilot & review**. Candidate scope is 15 Power BI pages and 15 Tableau dashboards plus the standalone acceptance worksheet (16 visible tabs). Essential guidance is inside both native packages; the companion adds extended examples and the charter.
+- V3 remains the owner-confirmed published native version. Existing provider URLs, Overview identities and live coverage descriptions remain unchanged. Native packages, layout proxies, builder and review bundle are outside this public repository.
+
+### Verification observed
+
+- Independent content review resolved the strategy-grounding, sample-metric reproducibility and electricity-control findings. Primary sources are LCA's adopted strategic plan, published priorities and July 13, 2026 progress report.
+- All four generated HTML outputs pass generator freshness. Static checks cover local links/fragments, headings, source references and shared-content coverage. Six Power BI and twelve Tableau host/navigation tests passed during this change; later content edits were confined to the guide.
+- Removing the added executive callout and stylesheet query change from each host recovers the baseline HTML byte-for-byte. The financial engine, numerical data, application/chart modules, existing guide content, provider identities and Tableau loader are preserved.
+- V4 Power BI: 36 changed/added JSON documents passed vendor schemas; all 131 prior visuals and 31 semantic-model files are byte-identical. Only the page-order metadata changes outside the new pages.
+- V4 Tableau: removing the new dashboard/window inserts recovers the V3 workbook XML byte-for-byte and canonically. All 37 worksheets, 345 calculations, four parameters, 19 Hyper extracts and 19 CSVs are preserved. The comparative XSD check retains the same existing workbook-root diagnostic; this is not a clean full-schema certificate.
+- All 32 new native text blocks passed geometry and measured-font checks; three layout proxy images were visually inspected. These proxies do not establish native Desktop rendering. Browser access to the local preview was unavailable, so current browser rendering and print pagination are unverified.
+
+### Deviation and open items
+
+The owner's clarification changed the audience from direct employee guidance to executive implementation decisions. Model 0.2.0, scenario schema 2.0, all 33 prepared cases, separate funds, the annual 2027–2031 horizon and November 7, 2026 financial evidence cutoff are unchanged. The guide introduces no employee data collection, live operational KPI, causal estimator or new financial calculation.
+
+### State and next objective
+
+Implementation and static validation are complete; website publication and the new native Desktop review/publication remain pending. Review only the three added native guide pages and the companion, preserving the already completed V3 review. Keep native live-count descriptions at V3 until the owner confirms V4 replacement. Public portfolio publication follows the owner's review gate; a review branch or PR is not a deployed release.
+
+---
+
+## Prior milestone — V3 publication and scope reconciliation
+
+PR #9 merged at `76a2e0da3297166f18bc170cb525b0f2fbc5787d`. Pages run [46498012740](https://github.com/nwags/nwags.github.io/actions/runs/46498012740) succeeded, and the homepage and three edition hosts matched the merged source. The owner confirmed both native V3 replacements and their nwags.com checks. The following is the earlier preparation/reconciliation record, retained as historical evidence.
+
+### V3 intent — November 30, 2026
 
 - Repository: `nwags/nwags.github.io`; working branch: `work/lca-native-v3-publication-20261129`, based on `076ef88af5556729c6eda6cd29ca9643067acc89`.
 - Website guidance baseline: `076ef88af5556729c6eda6cd29ca9643067acc89`, the owner’s merge of [PR #8](https://github.com/nwags/nwags.github.io/pull/8). [Pages deployment 46299180266](https://github.com/nwags/nwags.github.io/actions/runs/46299180266) succeeded. The purpose/annual-limit and demand-driver guidance is live on all three website routes.
@@ -9,7 +46,7 @@
 - JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; financial evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
 - Preserve separate funds, all numerical inputs/calculations, prepared cases, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
 
-## Completed
+### Completed
 
 - PR #7’s exploratory purpose, decision workflow and annual-model explanation, followed by PR #8’s industrial and residential “what could cause this?” pathways, are published website guidance.
 - Approved native V3 keeps Overview first/active and adds **00 Purpose & decisions** and **00 Demand drivers**. Power BI has **12 pages**. Tableau has **12 dashboards** plus standalone **Acceptance - all 33 cases**, totaling **13 visible tabs**.
@@ -18,7 +55,7 @@
 - The owner completed targeted Desktop review, authorized the exact V3 publication and website updates, and then confirmed successful publication and website checks for both native editions. Original packages and prior candidates remain preserved outside this repository.
 - This release reconciles the two host pages, portfolio descriptions, relevant READMEs and scope assertions. Shared generated guide sections, provider integration and analytical behavior are unchanged.
 
-## Verification observed
+### Verification observed
 
 - Native V3: 34 changed/added Power BI JSON files pass vendor schemas; all 31 semantic-model files are byte-identical. Queries, sync groups, filters and interactions are preserved across all 106 original visuals. Six original visuals have allowed text-only changes; the two guides add 25 static text visuals.
 - Native V3: all 19 Tableau Hyper extracts, 19 CSVs, 345 calculation elements and four parameters are preserved. All 37 worksheets are preserved apart from the two documented text-fit styles. Whole-workbook canonical XML matches the original after restoring the allowed guide/text/style edits. The comparative XSD check retains the same existing workbook-root diagnostic; it is not a clean full-schema certificate.
@@ -28,18 +65,18 @@
 - PR #9 copy checks: six existing Power BI and twelve existing Tableau host/navigation tests passed; shared-guide generation `--check` reports all three hosts current; whitespace checks passed. Only stale Tableau scope assertions changed. These checks were not rerun for the November 30 documentation-only status reconciliation.
 - Preservation comparison: all provider/link/script/style/id attributes and independence notices are identical to the branch baseline. All three generated guide sections, Tableau loader, relevant styles/scripts, financial modules/data and Power BI builder assets are byte-identical. Only two WaterWorks BI description text spans changed on the portfolio homepage; other project content is unchanged. Exactly nine existing copy/docs/test files changed, with no native artifacts or untracked files added.
 
-## Deviation
+### Deviation
 
 The explanatory changes preserve model 0.2.0, all 33 prepared cases and the November 7 evidence cutoff. They add no causal estimator, customer-class forecast, new financial scenario or subannual cash model. The native Desktop-review deferral recorded for V2 is superseded by completed V3 review, explicit approval and owner-confirmed publication.
 
-## Risks / open items
+### Risks / open items
 
 - Hypotheses are not measured LCA causes. Class volumes, historical revenue shares and modeled receipt exposure have different denominators.
 - Industrial shock is a level factor repeated in every modeled year; a dated shutdown/recovery needs a different time profile. Monthly operating evidence can support an annual assumption without providing a monthly financial forecast.
 - Include account growth once in aggregate volume and avoid applying industrial or price effects through both that estimate and separate controls.
 - The owner’s publication and website confirmation does not establish an independently inspected remote binary or an exhaustive hosted-view audit. Preserve the existing public URLs and default Overview identities when maintaining the reports.
 
-## State and next objective
+### State and next objective
 
 **Native V3 publication and nwags.com checks confirmed by the owner.** This release aligns the website scope with the reviewed native coverage. Maintain the existing provider identities and address concrete defects as they are reported. Keep native artifacts, private review material and supporting records outside this public repository.
 

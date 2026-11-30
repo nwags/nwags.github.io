@@ -6,6 +6,7 @@ An independent public-data business-analysis demonstration for the Lehigh County
 
 - [Interactive dashboard](https://nwags.com/lca-waterworks/)
 - [User manual](https://nwags.com/lca-waterworks/guide.html)
+- [Executive strategy implementation guide](strategy.html)
 - [How the model works](model.html)
 - [Financial glossary](glossary.html) and [plain-text definitions](docs/GLOSSARY.md)
 - [Model methodology](docs/METHODOLOGY.md)
@@ -58,3 +59,10 @@ The [model explanation](model.html#decision-record) contains a decision-record t
 ### Underlying demand drivers
 
 The shared [What drives water use?](index.html#demand-drivers) section connects industrial and residential hypotheses to evidence, existing controls and business decisions. Two explicitly hypothetical examples separate activity from intensity and accounts from usage. [Demand-to-model mapping](model.html#demand-assumptions) preserves scope, annual timing and the rule to count each effect once. General EPA background is separate from LCA evidence; the model, prepared cases and November 7 cutoff are unchanged. Native V3 includes **00 Purpose & decisions** and **00 Demand drivers**: twelve Power BI pages, and twelve Tableau dashboards plus standalone **Acceptance - all 33 cases**, for thirteen visible Tableau tabs. This release reconciles the website and portfolio scope descriptions to that native coverage.
+
+
+### Executive implementation guidance
+
+The [executive guide](strategy.html) explains how leadership can design and implement metrics, procedures, responsibilities, resources and review routines that make strategy actionable for employees. It references adopted strategies, separates six priorities from the seven dated 2026 initiative areas, and provides a customer-responsiveness pilot, reproducible sample metric, financial handoff and printable implementation charter. Proposed examples are distinct from official LCA practices or measured performance.
+
+The canonical content is `content/executive-guide.json`. `scripts/build-decision-guide.py` generates the full guide and links on all three hosts; `strategy.css` provides responsive and print styles. Native V4 candidates also contain the three essential guide pages, but remain pending Desktop review and publication. Published V3 coverage remains as described above until the owner confirms replacement. See STATE.md for observed verification and review boundaries.

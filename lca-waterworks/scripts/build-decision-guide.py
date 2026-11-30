@@ -1,15 +1,19 @@
-"""Render shared, accessible guidance into the three static dashboard hosts.
+"""Render shared guidance into the three static hosts and executive guide.
 
 Only text/navigation differs by edition. No financial inputs or provider URLs
 are generated here. Run with --check to check that committed pages are current.
 """
-from pathlib import Path
 import argparse
+from html import escape
+import json
+from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
 START = '<!-- BEGIN SHARED DECISION GUIDE -->'
 END = '<!-- END SHARED DECISION GUIDE -->'
+EXECUTIVE_GUIDE_DATA = ROOT / 'lca-waterworks/content/executive-guide.json'
+EXECUTIVE_GUIDE_PAGE = ROOT / 'lca-waterworks/strategy.html'
 
 STAGES = [
     ('Observe', 'Find a trend, change or financial pressure in the evidence.'),
@@ -182,7 +186,187 @@ def demand_pathways(edition):
 <p class="ww-source-note">General background: <a href="https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2">EPA on industrial water use and production efficiency</a>; <a href="https://www.epa.gov/watersense/when-its-hot">EPA on weather and outdoor use</a>. These explain mechanisms to investigate; they do not establish LCA-specific causes or change the model’s November 7, 2026 evidence cutoff.</p>
 </section>'''
 
-def render(edition):
+def render_executive_callout(callout, base):
+    return f'''<aside class="ww-executive-guide" aria-labelledby="ww-executive-title">
+<div><h3 id="ww-executive-title">{escape(callout['title'])}</h3><p>{escape(callout['text'])}</p></div>
+<a href="{base}strategy.html">{escape(callout['link_label'])}</a>
+</aside>'''
+
+
+def render_executive_guide(guide):
+    sources = {source['id']: source for source in guide['sources']}
+
+    def source_note(section):
+        links = (f'<a href="#source-{escape(key)}">{escape(sources[key]["title"])}</a>'
+                 for key in section['source_ids'])
+        return f'<p class="strategy-meta">Public references · {" · ".join(links)}</p>'
+
+    def definitions(items):
+        return '\n'.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>'
+                         for label, value in items)
+
+    def render_page(page, additional=''):
+        cards = []
+        for card in page['cards']:
+            paragraphs = ''.join(f'<p>{escape(paragraph)}</p>' for paragraph in card['paragraphs'])
+            reference = card.get('strategy_reference')
+            plan_reference = f'<p class="strategy-meta">{escape(reference)}</p>' if reference else ''
+            cards.append(f'<article class="strategy-card"><h3>{escape(card["title"])}</h3>{plan_reference}{paragraphs}</article>')
+        card_markup = '\n'.join(cards)
+        bridge = f'<p>{escape(page["model_bridge"])}</p>' if 'model_bridge' in page else ''
+        return f'''<section class="strategy-section" id="{escape(page['id'])}">
+<h2>{escape(page['title'])}</h2>
+<p>{escape(page['intro'])}</p>
+<div class="strategy-grid">
+{card_markup}
+</div>
+<div class="strategy-callout"><h3>{escape(page['closing_title'])}</h3><p>{escape(page['closing'])}</p>{bridge}</div>
+{additional}
+{source_note(page)}
+</section>'''
+
+    framework = guide['framework']
+    design, metrics, pilot = guide['pages']
+    initiatives = guide['initiatives']
+    initiative_cards = []
+    for row in initiatives['rows']:
+        fields = definitions([
+            ('Executive design question', row['design_decision']),
+            ('Implementation record', row['implementation_record']),
+            ('What changes for employees', row['employee_effect']),
+        ])
+        initiative_cards.append(f'''<article class="strategy-card">
+<h3>{escape(row['name'])}</h3><p class="strategy-meta">{row['targets']} targets in the July 2026 report</p>
+<dl>{fields}</dl></article>''')
+    initiative_markup = '\n'.join(initiative_cards)
+
+    worked_pilot = guide['pilot_example']
+    pilot_fields = definitions([
+        ('Decision', worked_pilot['decision']),
+        ('Ownership and authority', worked_pilot['ownership']),
+        ('Measures and baseline', worked_pilot['measures']),
+        ('Procedure and exceptions', worked_pilot['procedure']),
+        ('Resources', worked_pilot['resources']),
+        ('Review and escalation', worked_pilot['review']),
+        ('Decision and follow-up', worked_pilot['closure']),
+    ])
+    pilot_example = f'''<article class="strategy-card strategy-example" id="worked-pilot">
+<h3>{escape(worked_pilot['title'])}</h3>
+<p>{escape(worked_pilot['basis'])}</p>
+<dl>{pilot_fields}</dl>
+{source_note(worked_pilot)}
+</article>'''
+    metric = guide['metric_example']
+    metric_fields = definitions([
+        ('Decision', metric['decision']),
+        ('Formula', metric['formula']),
+        ('Scope and denominator', metric['scope']),
+        ('Source records and quality checks', metric['data']),
+        ('Balancing checks', metric['balance']),
+        ('Target and escalation threshold', metric['target']),
+        ('Response and follow-up', metric['response']),
+    ])
+    metric_example = f'''<article class="strategy-card strategy-example">
+<h3>{escape(metric['title'])}</h3>
+<dl>{metric_fields}</dl>
+<p class="strategy-meta">{escape(metric['limit'])}</p>
+</article>'''
+    metric_examples = '\n'.join((pilot_example, metric_example))
+    financial = guide['financial_example']
+    financial_fields = definitions([
+        ('Investigate the cause', financial['investigation']),
+        ('Translate the evidence into an assumption', financial['translation']),
+        ('Choose the planning control', financial['controls']),
+        ('Record the management decision', financial['decision']),
+    ])
+    charter = guide['charter']
+    charter_fields = '\n'.join(f'<div><dt>{escape(field["label"])}</dt><dd>{escape(field["prompt"])}</dd></div>'
+                               for field in charter['fields'])
+    use = guide['edition_use']
+    source_entries = '\n'.join(
+        f'<li id="source-{escape(item["id"])}"><a href="{escape(item["url"])}">{escape(item["title"])}</a>'
+        f' <span class="strategy-meta">· {escape(item["locator"])}. {escape(item["supports"])}</span></li>'
+        for item in guide['sources']
+    )
+
+    return f'''<!doctype html>
+<!-- Generated by scripts/build-decision-guide.py from content/executive-guide.json. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{escape(guide['subtitle'])}">
+<title>WaterWorks | Executive strategy implementation guide</title>
+<link rel="canonical" href="https://nwags.com/lca-waterworks/strategy.html">
+<link rel="stylesheet" href="site-notice.css?v=010">
+<link rel="stylesheet" href="strategy.css?v=20261130">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the executive guide</a>
+<aside class="independence-banner" role="note" aria-label="Independence and scope"><p><strong>Independent educational exercise — not affiliated with or endorsed by Lehigh County Authority (LCA).</strong> {escape(guide['status'])}</p></aside>
+<header class="strategy-header"><div class="strategy-bar">
+<a class="strategy-brand" href="./">WaterWorks</a>
+<nav class="strategy-editions" aria-label="Dashboard editions">
+<a href="./">JavaScript planner</a><a href="../lca-waterworks-powerbi/">Power BI report</a><a href="../lca-waterworks-tableau/">Tableau dashboard</a>
+</nav>
+</div></header>
+<main class="strategy-main" id="main" tabindex="-1">
+<div class="strategy-hero">
+<p class="strategy-audience">{escape(guide['audience'])}</p>
+<h1>{escape(guide['title'])}</h1>
+<p>{escape(guide['subtitle'])}</p>
+<nav class="strategy-nav" aria-label="On this page">
+<a href="#{escape(design['id'])}">Strategic priorities</a><a href="#initiatives">2026 initiatives</a><a href="#{escape(metrics['id'])}">Metrics and procedures</a><a href="#worked-pilot">Worked pilot</a><a href="#{escape(pilot['id'])}">Pilot and review</a><a href="#financial-example">Financial handoff</a><a href="#sources">Sources</a><a href="#charter">Implementation charter</a>
+</nav>
+</div>
+<section class="strategy-section" id="framework">
+<h2>{escape(framework['title'])}</h2>
+<p>{escape(framework['text'])}</p>
+<p>{escape(framework['existing_practice'])}</p>
+{source_note(framework)}
+</section>
+{render_page(design)}
+<section class="strategy-section" id="initiatives">
+<h2>{escape(initiatives['title'])}</h2>
+<p>{escape(initiatives['note'])}</p>
+{source_note(initiatives)}
+<div class="strategy-grid">
+{initiative_markup}
+</div>
+</section>
+{render_page(metrics, metric_examples)}
+{render_page(pilot)}
+<section class="strategy-section" id="financial-example">
+<h2>{escape(financial['title'])}</h2>
+<div class="strategy-card strategy-example"><dl>{financial_fields}</dl></div>
+</section>
+<section class="strategy-section" id="dashboards">
+<h2>{escape(use['title'])}</h2>
+<p>{escape(use['text'])}</p>
+<div class="strategy-grid">
+<article class="strategy-card"><h3>JavaScript planner</h3><p>{escape(use['javascript'])}</p><p><a href="./#scenario-controls">Open annual scenario controls</a></p></article>
+<article class="strategy-card"><h3>Power BI and Tableau</h3><p>{escape(use['native'])}</p><p><a href="../lca-waterworks-powerbi/">Open Power BI</a> · <a href="../lca-waterworks-tableau/">Open Tableau</a></p></article>
+</div>
+<p class="strategy-callout">{escape(use['time_limit'])} <a href="model.html#time-horizon">Read about the annual model scope</a>.</p>
+</section>
+<section class="strategy-section" id="sources">
+<h2>Public source evidence</h2>
+<ul class="strategy-sources">
+{source_entries}
+</ul>
+</section>
+<section class="strategy-section strategy-charter" id="charter">
+<h2>{escape(charter['title'])}</h2>
+<p>{escape(charter['intro'])}</p>
+<dl>{charter_fields}</dl>
+</section>
+</main>
+</body>
+</html>
+'''
+
+
+def render(edition, executive_callout):
     base = '' if edition == 'javascript' else '../lca-waterworks/'
     report = '#division-picker' if edition == 'javascript' else ('#report-title' if edition == 'powerbi' else '#tableau-report')
     mode = ('<strong>In this edition:</strong> change assumptions, compare scenarios and search a finite family of rate paths.' if edition == 'javascript' else '<strong>In this edition:</strong> filter and compare 33 prepared division/scenario cases. Use the <a href="../lca-waterworks/">JavaScript planner</a> for new assumptions and finite rate-path searches.')
@@ -209,6 +393,7 @@ def render(edition):
 <p>The financial model advances one year at a time, using the annual budget, capital schedules and historical evidence assembled for this demonstration. It does not resolve seasonality or cash shortfalls within a year. <strong>Monthly bill equivalents and quarterly invoice examples are not monthly or quarterly financial forecasts.</strong></p>
 <a href="{base}model.html#time-horizon">Why annual, what it misses, and data needed next</a></aside>
 </div>
+{render_executive_callout(executive_callout, base)}
 <details class="ww-workflow" id="ww-workflow" open><summary>How to use the lab: from evidence to a decision</summary><ol class="ww-steps">{steps}</ol>
 <p class="ww-loop">This is an iterative analytical workflow. A pattern suggests a question; it does not prove a cause. Monitoring describes the next evidence cycle, not a live data feed in this demonstration.</p></details></div>
 <div class="ww-question-heading" id="business-questions"><h2>Start with a business question</h2><p>Open a pathway for the drivers, report steps and decisions it can inform.</p></div>
@@ -222,19 +407,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    guide = json.loads(EXECUTIVE_GUIDE_DATA.read_text(encoding='utf-8'))
+    outputs = {EXECUTIVE_GUIDE_PAGE: render_executive_guide(guide)}
     for folder, edition in [('lca-waterworks', 'javascript'), ('lca-waterworks-powerbi', 'powerbi'), ('lca-waterworks-tableau', 'tableau')]:
         path = ROOT / folder / 'index.html'
         text = path.read_text(encoding='utf-8')
         if START not in text or END not in text:
             raise ValueError(f'Missing guidance markers: {path}')
-        updated = re.sub(re.escape(START) + '.*?' + re.escape(END), lambda _: render(edition), text, flags=re.S)
+        updated = render(edition, guide['callout'])
+        outputs[path] = re.sub(re.escape(START) + '.*?' + re.escape(END), lambda _: updated, text, flags=re.S)
+    for path, updated in outputs.items():
+        name = path.relative_to(ROOT)
         if args.check:
-            if text != updated:
-                raise SystemExit(f'Stale generated guidance: {folder}/index.html')
-            print(f'Current: {folder}/index.html')
+            if not path.is_file() or path.read_text(encoding='utf-8') != updated:
+                raise SystemExit(f'Stale generated guidance: {name}')
+            print(f'Current: {name}')
         else:
             path.write_text(updated, encoding='utf-8')
-            print(f'Updated: {folder}/index.html')
+            print(f'Updated: {name}')
 
 if __name__ == '__main__':
     main()

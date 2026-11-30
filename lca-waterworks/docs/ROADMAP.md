@@ -1,6 +1,20 @@
 # Staged delivery plan
 
-## Current milestone — native V3 publication confirmed, November 30, 2026
+## Current milestone — executive implementation guidance
+
+The executive team needs a practical way to turn the six strategic priorities and dated initiative plan into outcomes, measures, procedures, owners, resources and management decisions that employees can act on. The owner's clarification establishes executive decision support as the audience. The guide is illustrative; actual targets, procedures, ownership and performance require authorized internal evidence and governance.
+
+### Deliverable and acceptance
+
+1. Use one shared content source for the companion website and essential native guidance. Preserve the official six-priority framework and explicitly date the seven initiative areas to the July 13, 2026 report.
+2. Anchor examples in adopted strategies; distinguish official strategy/measure names from proposed metric definitions, procedures and initiative connections. Include practical executive choices, employee co-design, resources and a response path.
+3. Define a reproducible sample measure, a bounded pilot, management review and feedback to employees. Provide a printable implementation charter and a precise handoff to annual financial planning.
+4. Add the three guide pages inside both native workbooks, retain Overview first and keep all existing analytical records and visuals unchanged. Keep provider identities and published V3 count descriptions intact until V4 is confirmed published.
+5. Complete focused static, source, archive and layout checks. The remaining review is the new guide in a browser and the three native pages in Desktop, followed by the owner's public-portfolio publication gate. The completed V3 review does not need to be repeated.
+
+Edit `content/executive-guide.json` and regenerate with `scripts/build-decision-guide.py`; `--check` checks the companion and all three hosts. Native build/review artifacts remain outside this public repository. Current evidence and publication status belong in STATE.md.
+
+## Prior milestone — native V3 publication confirmed, November 30, 2026
 
 PR #7 and PR #8 are merged and their purpose, workflow, annual-limit and **What drives water use?** guidance is live on all three website routes. Native V3 adds **00 Purpose & decisions** and **00 Demand drivers**, makes the deeper driver groups explicit, and resolves the targeted guide/selector/table presentation findings. Following targeted Desktop review and publication approval, the owner confirmed on November 30 that both Power BI V3 and Tableau V3 were saved, published and checked successfully through nwags.com. General EPA background remains distinct from the retained LCA evidence cutoff.
 
@@ -35,7 +49,7 @@ Preserve the working `WaterWorksOverviewandFinancing/01Overview` identity and th
 
 Standalone **Acceptance - all 33 cases** brings V3 to thirteen visible tabs. This matrix describes reviewed workbook contents; the owner separately confirmed publication and website checks. It does not claim independent inspection of every hosted view. Prior all-case native passes are not a new V3 audit execution. The listed possibilities and limits are not a new work queue; ongoing maintenance starts from concrete reported defects.
 
-## Next work
+## V3 maintenance context
 
 1. Keep the release available and respond to concrete readability, navigation or calculation defects when reported.
 2. Use separate working copies, retain successful checkpoints and validate the behavior affected by a change. Test calculations when they change.

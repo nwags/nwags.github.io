@@ -1,50 +1,47 @@
 # Project state
 
-## Current intent — November 29, 2026
+## Current intent — November 30, 2026
 
-- Repository: `nwags/nwags.github.io`; working branch: `work/lca-demand-drivers-20261129`.
-- Last verified publication: `f5ea231443a7a44a94139ee44f9d56200536bb2d` on `main`, the owner’s merge of [PR #7](https://github.com/nwags/nwags.github.io/pull/7). [Pages deployment 46291808568](https://github.com/nwags/nwags.github.io/actions/runs/46291808568) succeeded; the purpose/annual-limit guidance is verified live on all three website routes.
-- Current milestone: add industrial and residential “what could cause this?” pathways that connect hypotheses, evidence, model assumptions and business decisions.
-- Higher-level purpose: help an analyst investigate the causes behind a demand assumption before interpreting its financial consequences.
+- Repository: `nwags/nwags.github.io`; working branch: `work/lca-native-v3-publication-20261129`, based on `076ef88af5556729c6eda6cd29ca9643067acc89`.
+- Website guidance baseline: `076ef88af5556729c6eda6cd29ca9643067acc89`, the owner’s merge of [PR #8](https://github.com/nwags/nwags.github.io/pull/8). [Pages deployment 46299180266](https://github.com/nwags/nwags.github.io/actions/runs/46299180266) succeeded. The purpose/annual-limit and demand-driver guidance is live on all three website routes.
+- Current milestone: owner-confirmed native V3 publication and [PR #9](https://github.com/nwags/nwags.github.io/pull/9) website scope reconciliation to twelve Power BI pages and twelve Tableau dashboards plus one standalone audit worksheet.
+- On November 30, the owner confirmed that both Power BI V3 and Tableau V3 were saved, published and checked successfully through nwags.com, following targeted Desktop review and publication approval. This records owner-reported provider publication and website checks; it does not claim independent inspection of provider binaries or every hosted view, or a Pages deployment for PR #9.
 - JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; financial evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
 - Preserve separate funds, all numerical inputs/calculations, prepared cases, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
 
 ## Completed
 
-- Shared **What drives water use?** section on all three website routes, linked from the purpose panel and relevant business questions.
-- Industrial pathway: customer activity/production mix, purchased water intensity/reuse/supply mix, and timing or recorded-data changes. Each links a hypothesis to evidence and a decision to investigate.
-- Residential pathway: active accounts/occupancy, use within the home, and weather/outdoor use. It separates customer-base growth from gallons per account.
-- Two explicitly hypothetical examples: 10% more output and 15% less purchased process water per unit give −6.5% for that process; 2% more residential accounts and 3% lower use per account give −1.06% residential class volume.
-- Edition-specific links to existing JavaScript controls and native report pages. Prepared BI reports do not claim to calculate either new example.
-- Clear rules for matching class/geographic scope, mapping gallons to receipt exposure, counting each demand effect once, and keeping illustrative household bills separate from division receipts.
-- Model explanation, manual, data guide and methodology explain the demand-to-assumption mapping and annual timing limits. EPA background supports general mechanisms without changing LCA evidence or the financial cutoff.
-- Native V2 candidates preserve Overview as first/active and add **00 Purpose & decisions** plus **00 Demand drivers**. The prior purpose-only candidates remain fallback artifacts.
+- PR #7’s exploratory purpose, decision workflow and annual-model explanation, followed by PR #8’s industrial and residential “what could cause this?” pathways, are published website guidance.
+- Approved native V3 keeps Overview first/active and adds **00 Purpose & decisions** and **00 Demand drivers**. Power BI has **12 pages**. Tableau has **12 dashboards** plus standalone **Acceptance - all 33 cases**, totaling **13 visible tabs**.
+- Both native Demand guides make the deeper activity/intensity/record and accounts/usage/weather groups explicit, connecting possible explanations to evidence, reconciled annual assumptions and business decisions. Existing hypothetical examples, receipt exposure and double-counting limits remain intact.
+- V3 gives Power BI guide cards more room and distinguishes the Overview/detail scenario selector from comparison-chart cases. Tableau widens bill labels and the existing two-line scenario summary, and clarifies that different cases can share a bill path.
+- The owner completed targeted Desktop review, authorized the exact V3 publication and website updates, and then confirmed successful publication and website checks for both native editions. Original packages and prior candidates remain preserved outside this repository.
+- This release reconciles the two host pages, portfolio descriptions, relevant READMEs and scope assertions. Shared generated guide sections, provider integration and analytical behavior are unchanged.
 
 ## Verification observed
 
-- This follow-up: 6 Power BI and 12 Tableau host/navigation tests passed. Shared generation `--check`, whitespace checks and an independent review of 153 local HTML/Markdown fragments passed; dynamic control IDs were checked against the application.
-- Browser: industrial guidance inspected at desktop width; expanded residential guides inspected in three 390-pixel iframe viewports. All three documents had 375-pixel content/scroll widths, with stacked cause cards and no horizontal document overflow. This is browser viewport verification, not a physical-device test.
-- Browser: Industrial share, Water-volume trends, Exposed total-volume growth and Volumetric price elasticity links selected the correct view/control, opened containing disclosures and preserved the selected Industrial demand scenario. A full-page Power BI-to-JavaScript link opened the volume control via its initial fragment.
-- Financial engine, app/navigation module, chart module, numerical data and Tableau loader are byte-unchanged from the published baseline. The 38 financial/model/chart passes recorded for PR #7 remain prior validation; no new financial test run is claimed for this explanatory follow-up.
-- Native V2: 29 changed/added Power BI JSON files pass vendor schemas; all 31 semantic-model files remain byte-identical. Tableau preserves all 19 Hyper extracts, 19 CSVs, 37 worksheets, 345 calculation elements and four parameters. The comparative XSD check retains the same existing workbook-root diagnostic.
-- Native archives pass integrity checks and reproduce byte-for-byte. Static text/layout checks are separate from native application rendering, which remains UNVERIFIED. Provider replacement was NOT PERFORMED.
-- Independent analytical review checked hypothesis framing, both calculations, receipt scope, annual timing, actual control/page names and the two general EPA references.
+- Native V3: 34 changed/added Power BI JSON files pass vendor schemas; all 31 semantic-model files are byte-identical. Queries, sync groups, filters and interactions are preserved across all 106 original visuals. Six original visuals have allowed text-only changes; the two guides add 25 static text visuals.
+- Native V3: all 19 Tableau Hyper extracts, 19 CSVs, 345 calculation elements and four parameters are preserved. All 37 worksheets are preserved apart from the two documented text-fit styles. Whole-workbook canonical XML matches the original after restoring the allowed guide/text/style edits. The comparative XSD check retains the same existing workbook-root diagnostic; it is not a clean full-schema certificate.
+- Native archive integrity and static geometry checks passed. The owner’s subsequent targeted Desktop review established opening and the changed-view presentation; this is distinct from the static checks and does not certify every hosted interaction.
+- Owner report, November 30: both native V3 editions were saved, published and checked successfully through nwags.com. This is the publication evidence for the native replacement; it is separate from the prior artifact checks and the website-copy deployment.
+- Prior PR #8 website validation: six Power BI and twelve Tableau host/navigation tests, generator freshness and local fragment checks passed. Its desktop/mobile-viewport and control-link checks remain prior browser evidence; no new browser or financial test run is claimed for this copy-only publication follow-up.
+- PR #9 copy checks: six existing Power BI and twelve existing Tableau host/navigation tests passed; shared-guide generation `--check` reports all three hosts current; whitespace checks passed. Only stale Tableau scope assertions changed. These checks were not rerun for the November 30 documentation-only status reconciliation.
+- Preservation comparison: all provider/link/script/style/id attributes and independence notices are identical to the branch baseline. All three generated guide sections, Tableau loader, relevant styles/scripts, financial modules/data and Power BI builder assets are byte-identical. Only two WaterWorks BI description text spans changed on the portfolio homepage; other project content is unchanged. Exactly nine existing copy/docs/test files changed, with no native artifacts or untracked files added.
 
 ## Deviation
 
-The published PR #7 guidance explained the financial effect of demand changes more fully than their possible causes. This follow-up adds the missing investigative layer. It introduces no causal estimator, customer-class forecasting engine, new prepared scenario or change to the annual equations. Native guides use a second page so the new material does not crowd the purpose guide.
+The explanatory changes preserve model 0.2.0, all 33 prepared cases and the November 7 evidence cutoff. They add no causal estimator, customer-class forecast, new financial scenario or subannual cash model. The native Desktop-review deferral recorded for V2 is superseded by completed V3 review, explicit approval and owner-confirmed publication.
 
 ## Risks / open items
 
 - Hypotheses are not measured LCA causes. Class volumes, historical revenue shares and modeled receipt exposure have different denominators.
 - Industrial shock is a level factor repeated in every modeled year; a dated shutdown/recovery needs a different time profile. Monthly operating evidence can support an annual assumption without providing a monthly financial forecast.
-- The analyst must include account growth once in an aggregate volume estimate and avoid applying an industrial or price effect through both that estimate and a separate control.
-- Native Desktop opening/text-fit review is deferred at the owner’s request. Structural checks do not establish native rendering.
-- PR #7 remains live. The demand-driver follow-up is prepared for owner review; provider identities stay stable. Reconcile host scope/page-count labels when native V2 reports are eventually published.
+- Include account growth once in aggregate volume and avoid applying industrial or price effects through both that estimate and separate controls.
+- The owner’s publication and website confirmation does not establish an independently inspected remote binary or an exhaustive hosted-view audit. Preserve the existing public URLs and default Overview identities when maintaining the reports.
 
 ## State and next objective
 
-**Demand-driver implementation ready for review; publication pending.** Review and merge the website follow-up. Resume the deferred native opening/visual review, then replace provider reports only after successful review and authorization. Preserve the November 7 model evidence cutoff and known-good native source files.
+**Native V3 publication and nwags.com checks confirmed by the owner.** This release aligns the website scope with the reviewed native coverage. Maintain the existing provider identities and address concrete defects as they are reported. Keep native artifacts, private review material and supporting records outside this public repository.
 
 ---
 
@@ -56,7 +53,7 @@ The published PR #7 guidance explained the financial effect of demand changes mo
 - Owner priority: publish broad populated Tableau coverage before exhaustive presentation refinement. Opening and material calculation errors block publication; cosmetic issues are follow-up work.
 - Native workbooks, extracts and private execution records remain outside this public repository. Only public/synthetic information belongs in public BI models.
 
-## Latest milestone — expanded Tableau publication observed, November 16, 2026
+## Prior milestone — expanded Tableau publication observed, November 16, 2026
 
 Owner screenshots show the expanded workbook inside the existing companion website. This supersedes the earlier unopened-candidate and publication-pending states.
 
@@ -85,7 +82,7 @@ Provider URLs, embed parameters, loader, CSS, shared notice and reciprocal navig
 - Six offline Chromium layout cases passed: Tableau host and homepage at 1440x1000, 768x1024 and 390x844. Checked overflow, host sticky notice and stacked homepage links. External resources were blocked; this did not run Tableau's remote report.
 - No financial or native Tableau tests were rerun for this copy-only update. Current owner screenshots and earlier database checks remain distinct evidence.
 
-## Expanded release scope
+## Historical T02a release scope — November 16, 2026
 
 Ten dashboards: Overview; Financing; Scenario comparison; Customer bill detail; Capital plan reconciliation; Customers and history; Settings and evidence; Rules and agreements; Glossary and sources; Audit and integration. Standalone **Acceptance - all 33 cases** is the eleventh intended visible tab. Supporting worksheets remain hidden from ordinary navigation, not deleted. Hosted pages outside supplied screenshots remain uninspected here.
 
@@ -101,7 +98,7 @@ T02 creation queried all nineteen extracts: 4,684 added records matched generate
 
 T01c/T01d native all-33 passes remain historical checks, not a fresh T02a audit execution. Preserve T01d and the seed as fallback. Full prior repair, tooling, model and deployment history remains at https://github.com/nwags/nwags.github.io/blob/38bb76b6e0ed9c6e3656f5d64863fd730dea218c/lca-waterworks/docs/STATE.md. Tooling branch `build/tableau-t02-20261115` stays separate from main.
 
-## Next objective
+## Historical next objective — November 16, 2026
 
 Keep the expanded release available. Verify the copy-change deployment, then collect specific readability/navigation defects without restarting an exhaustive prepublication gate. Prioritize material errors; table widths, long labels, Overview whitespace and mobile layouts can be refined incrementally. Unsampled hosted pages/audit rows remain follow-up checks, not fabricated completed validation.
 

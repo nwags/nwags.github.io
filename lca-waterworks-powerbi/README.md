@@ -21,7 +21,7 @@ This integration changes no native calculations, financial data, chart family, E
 - The external iframe was replaced with `about:blank` ONLY in the offline layout fixture. No report visuals were simulated. These checks do not establish anonymous Microsoft report rendering or mobile report interaction.
 - Direct external web/browser access was unavailable to the authoring environment. The GitHub Pages workflow is the deployment authority. Confirm the deployed page in a signed-out browser, exercise report selections and page navigation, and inspect the notice while scrolling.
 
-## Scenario Explorer v09 — approved V3 scope
+## Scenario Explorer v09 — V3 scope
 
 The report filters and compares **prepared scenario outputs**. It does not recompute arbitrary assumptions or perform live optimization. The full v08 development project and JavaScript controls remain unchanged.
 
@@ -68,8 +68,8 @@ Official references:
 Run the dependency-free embed regression checks with `python -m unittest discover -s lca-waterworks-powerbi/tests -v`. The older v08 repair tool is retained for development history, not as the v09 publication path.
 
 
-## Decision guidance and native V3 — November 29, 2026
+## Decision guidance and native V3 — November 30, 2026
 
 The host now explains the exploratory purpose, annual model and four edition-specific business investigations before the unchanged Microsoft embed. A shared presentation-only script remembers the workflow disclosure preference; it does not query the iframe, load financial inputs or run calculations. `01 Overview` holds the annual cash/coverage rows and comparison selector; `03 Compare prepared scenarios` uses its own comparison-case selector; `10 Audit & integration` holds the five-year summary and terminal obligations.
 
-The approved native V3 adds static `00 Purpose & decisions` and `00 Demand drivers` pages and an Overview pointer, with all 31 semantic-model files unchanged. It also makes deeper driver groups explicit, gives the guide cards more room and clarifies the Comparison page's two selectors. Targeted Desktop review is complete and the owner authorized publication. Provider replacement has not yet been observed: hold the V3 host-scope copy until that replacement is confirmed at the existing report identity. See the shared [project state](../lca-waterworks/docs/STATE.md).
+Native V3 adds static `00 Purpose & decisions` and `00 Demand drivers` pages and an Overview pointer, with all 31 semantic-model files unchanged. It also makes deeper driver groups explicit, gives the guide cards more room and clarifies the Comparison page's two selectors. Following targeted Desktop review and publication approval, the owner confirmed on November 30 that Power BI V3 was saved, published and checked successfully through nwags.com. This release reconciles the host copy to its twelve-page scope. The confirmation is owner-reported evidence, not an independent inspection of the provider binary or every hosted view. See the shared [project state](../lca-waterworks/docs/STATE.md).

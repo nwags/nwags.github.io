@@ -1,11 +1,11 @@
 # Project state
 
-## Current intent — November 29, 2026
+## Current intent — November 30, 2026
 
 - Repository: `nwags/nwags.github.io`; working branch: `work/lca-native-v3-publication-20261129`, based on `076ef88af5556729c6eda6cd29ca9643067acc89`.
-- Last verified website publication: `076ef88af5556729c6eda6cd29ca9643067acc89` on `main`, the owner’s merge of [PR #8](https://github.com/nwags/nwags.github.io/pull/8). [Pages deployment 46299180266](https://github.com/nwags/nwags.github.io/actions/runs/46299180266) succeeded. The purpose/annual-limit and demand-driver guidance is live on all three website routes.
-- Current milestone: publish the approved native V3 guides at the existing provider identities and reconcile the website scope to twelve Power BI pages and twelve Tableau dashboards plus one standalone audit worksheet.
-- Native V3 targeted Desktop review is complete and the owner approved publication. Provider replacement has **not yet been observed**. This branch prepares the matching host copy; it does not establish a new native or website publication.
+- Website guidance baseline: `076ef88af5556729c6eda6cd29ca9643067acc89`, the owner’s merge of [PR #8](https://github.com/nwags/nwags.github.io/pull/8). [Pages deployment 46299180266](https://github.com/nwags/nwags.github.io/actions/runs/46299180266) succeeded. The purpose/annual-limit and demand-driver guidance is live on all three website routes.
+- Current milestone: owner-confirmed native V3 publication and [PR #9](https://github.com/nwags/nwags.github.io/pull/9) website scope reconciliation to twelve Power BI pages and twelve Tableau dashboards plus one standalone audit worksheet.
+- On November 30, the owner confirmed that both Power BI V3 and Tableau V3 were saved, published and checked successfully through nwags.com, following targeted Desktop review and publication approval. This records owner-reported provider publication and website checks; it does not claim independent inspection of provider binaries or every hosted view, or a Pages deployment for PR #9.
 - JavaScript interface: 0.4. Reference model: 0.2.0; scenario schema: 2.0; financial evidence cutoff: November 7, 2026; annual horizon: 2027–2031.
 - Preserve separate funds, all numerical inputs/calculations, prepared cases, existing provider identities and public-data boundaries. Native archives remain outside this public repository.
 
@@ -15,33 +15,33 @@
 - Approved native V3 keeps Overview first/active and adds **00 Purpose & decisions** and **00 Demand drivers**. Power BI has **12 pages**. Tableau has **12 dashboards** plus standalone **Acceptance - all 33 cases**, totaling **13 visible tabs**.
 - Both native Demand guides make the deeper activity/intensity/record and accounts/usage/weather groups explicit, connecting possible explanations to evidence, reconciled annual assumptions and business decisions. Existing hypothetical examples, receipt exposure and double-counting limits remain intact.
 - V3 gives Power BI guide cards more room and distinguishes the Overview/detail scenario selector from comparison-chart cases. Tableau widens bill labels and the existing two-line scenario summary, and clarifies that different cases can share a bill path.
-- The owner completed targeted Desktop review and authorized the exact V3 native publication and matching website page-count updates. Original packages and prior candidates remain preserved outside this repository.
-- This branch reconciles the two host pages, portfolio descriptions, relevant READMEs and scope assertions. Shared generated guide sections, provider integration and analytical behavior are unchanged.
+- The owner completed targeted Desktop review, authorized the exact V3 publication and website updates, and then confirmed successful publication and website checks for both native editions. Original packages and prior candidates remain preserved outside this repository.
+- This release reconciles the two host pages, portfolio descriptions, relevant READMEs and scope assertions. Shared generated guide sections, provider integration and analytical behavior are unchanged.
 
 ## Verification observed
 
 - Native V3: 34 changed/added Power BI JSON files pass vendor schemas; all 31 semantic-model files are byte-identical. Queries, sync groups, filters and interactions are preserved across all 106 original visuals. Six original visuals have allowed text-only changes; the two guides add 25 static text visuals.
 - Native V3: all 19 Tableau Hyper extracts, 19 CSVs, 345 calculation elements and four parameters are preserved. All 37 worksheets are preserved apart from the two documented text-fit styles. Whole-workbook canonical XML matches the original after restoring the allowed guide/text/style edits. The comparative XSD check retains the same existing workbook-root diagnostic; it is not a clean full-schema certificate.
 - Native archive integrity and static geometry checks passed. The owner’s subsequent targeted Desktop review established opening and the changed-view presentation; this is distinct from the static checks and does not certify every hosted interaction.
+- Owner report, November 30: both native V3 editions were saved, published and checked successfully through nwags.com. This is the publication evidence for the native replacement; it is separate from the prior artifact checks and the website-copy deployment.
 - Prior PR #8 website validation: six Power BI and twelve Tableau host/navigation tests, generator freshness and local fragment checks passed. Its desktop/mobile-viewport and control-link checks remain prior browser evidence; no new browser or financial test run is claimed for this copy-only publication follow-up.
-- Current copy-only checks: six existing Power BI and twelve existing Tableau host/navigation tests passed; shared-guide generation `--check` reports all three hosts current; whitespace checks passed. Only stale Tableau scope assertions changed.
+- PR #9 copy checks: six existing Power BI and twelve existing Tableau host/navigation tests passed; shared-guide generation `--check` reports all three hosts current; whitespace checks passed. Only stale Tableau scope assertions changed. These checks were not rerun for the November 30 documentation-only status reconciliation.
 - Preservation comparison: all provider/link/script/style/id attributes and independence notices are identical to the branch baseline. All three generated guide sections, Tableau loader, relevant styles/scripts, financial modules/data and Power BI builder assets are byte-identical. Only two WaterWorks BI description text spans changed on the portfolio homepage; other project content is unchanged. Exactly nine existing copy/docs/test files changed, with no native artifacts or untracked files added.
 
 ## Deviation
 
-The explanatory changes preserve model 0.2.0, all 33 prepared cases and the November 7 evidence cutoff. They add no causal estimator, customer-class forecast, new financial scenario or subannual cash model. The native Desktop-review deferral recorded for V2 is superseded by the completed V3 review and explicit publication approval.
+The explanatory changes preserve model 0.2.0, all 33 prepared cases and the November 7 evidence cutoff. They add no causal estimator, customer-class forecast, new financial scenario or subannual cash model. The native Desktop-review deferral recorded for V2 is superseded by completed V3 review, explicit approval and owner-confirmed publication.
 
 ## Risks / open items
 
 - Hypotheses are not measured LCA causes. Class volumes, historical revenue shares and modeled receipt exposure have different denominators.
 - Industrial shock is a level factor repeated in every modeled year; a dated shutdown/recovery needs a different time profile. Monthly operating evidence can support an annual assumption without providing a monthly financial forecast.
 - Include account growth once in aggregate volume and avoid applying industrial or price effects through both that estimate and separate controls.
-- Native provider replacement remains unobserved. Keep this host-scope change in a draft PR until the approved V3 replaces both existing provider reports; preserve their public URLs and default Overview identities.
-- Owner Desktop review and static preservation checks do not establish the remote provider binary, every hosted view or the later Pages deployment.
+- The owner’s publication and website confirmation does not establish an independently inspected remote binary or an exhaustive hosted-view audit. Preserve the existing public URLs and default Overview identities when maintaining the reports.
 
 ## State and next objective
 
-**V3 Desktop review complete and publication approved; provider replacement pending.** Publish the approved native packages at the existing Power BI and Tableau identities and observe the replacement. Then reconcile this status, release the prepared host-scope copy, and verify its Pages deployment. Keep native artifacts, private review material and supporting records outside this public repository.
+**Native V3 publication and nwags.com checks confirmed by the owner.** This release aligns the website scope with the reviewed native coverage. Maintain the existing provider identities and address concrete defects as they are reported. Keep native artifacts, private review material and supporting records outside this public repository.
 
 ---
 

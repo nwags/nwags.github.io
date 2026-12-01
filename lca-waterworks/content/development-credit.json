@@ -1,0 +1,10 @@
+{
+  "title": "Development and AI assistance",
+  "paragraphs": [
+    "OpenAI’s ChatGPT generated substantial portions of the implementation code, report and guide text, and validation scripts, and assisted with review.",
+    "Nicholas Wagner directed the scope and revisions, questioned assumptions, reviewed outputs, and checked the published dashboards.",
+    "The tools run without a live AI service. The documented sources, assumptions and validation limits remain applicable."
+  ],
+  "short_credit": "Developed by Nicholas Wagner with substantial assistance from OpenAI’s ChatGPT.",
+  "url": "https://nwags.com/lca-waterworks/guide.html#development"
+}

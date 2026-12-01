@@ -1,19 +1,27 @@
 # Project state
 
-## Current milestone — analytical driver guidance, November 30, 2026
+## Current milestone — V5 publication and scope reconciliation
 
 ### Intent
 
-Repository `nwags/nwags.github.io`; branch `work/lca-analytical-guidance-20261130`; baseline `49fababc3d8a2d652908912d230f67e0ac648f05` (merged PR #10). The owner authorized implementation across the JavaScript, Power BI and Tableau editions, including upstream drivers and trend decomposition alongside the previously discussed analytical methods. The audience remains executive decision support. The latest release is complete only after all three editions are created, verified and published.
+Repository `nwags/nwags.github.io`; branch `work/lca-v5-release-counts-20261201`; baseline `8a7d3e866cf08b1b3666c76be295211ecff76f7f` (merged PR #11). Reconcile the hosts and portfolio to the owner-confirmed Power BI and Tableau V5 publication. The analytical and implementation guides support executive decisions across the JavaScript, Power BI and Tableau editions.
 
 ### Completed
 
 - Canonical `content/analytical-guide.json` generates `analysis.html` and a driver-analysis link on each edition host. The executive companion also links to the analysis guide. The website adds two worked pathways, a question-to-method comparison, sources and a printable commissioning brief.
 - Three new native pages are **00 Driver pathways**, **00 Analytical methods**, and **00 Validate & decide**. They sit between Demand drivers and Strategy to execution. All prior guides remain and Overview is first/default.
-- V5 candidates contain **18 Power BI pages** and **18 Tableau dashboards plus the standalone acceptance worksheet (19 visible tabs)**. Published native scope remains V3 until replacement is confirmed. Provider identities and live-count copy are unchanged.
+- Published V5 contains **18 Power BI pages** and **18 Tableau dashboards plus the standalone Acceptance - all 33 cases worksheet (19 visible tabs)**. The two report hosts and portfolio source now describe that scope under the existing provider identities.
 - The guide distinguishes upstream influences from squared/interaction terms, statistical decomposition from causal explanation, prediction from intervention, and hypothetical scenarios from fitted impulse responses. It maps supported annual changes to existing receipt/payment controls and identifies required evidence and management follow-up.
 
+### Publication evidence
+
+The owner confirmed both native V5 replacements were published and checked through nwags.com. The owner also reported that a subsequent full Power BI Desktop refresh completed without an error dialog in the same V5 copy. These are owner-reported checks. Independent inspection of the provider binaries and every individual hosted view remains unverified.
+
 ### Verification observed
+
+- V5 scope copy passed six Power BI host tests, twelve Tableau host/navigation tests, the five-output guide generator check, and `git diff --check`. A source comparison verified that both hosts retain their provider URLs.
+
+The following checks were recorded during preparation of PR #11 and the V5 native packages.
 
 - Independent semantic review corrected the purchased-process-water identity, total/direct-effect language, IRF identification, forecast-input timing and exact control mapping. Official MSTL and EPA wet-weather sources were added. The two final phrasing clarifications were applied; no broader financial changes were made.
 - All five generated HTML outputs are current. All 61 local links/fragments in the new companion resolve; 30 IDs are unique and there is one H1. Essential native-page copy is present in the web guide.
@@ -35,7 +43,7 @@ Shared content SHA-256: `0ca1d523862ca19afb1064a58445dfb5807c349a6b8eb3e8edd4e6b
 
 Model 0.2.0, scenario schema 2.0, all 33 cases, annual 2027–2031 resolution, separate funds and the November 7, 2026 financial cutoff are preserved. No statistical model is fitted and no operational/employee records are added. General method references support the guidance only.
 
-The website source is ready for the authorized publication workflow; deployment evidence is separate from this source checkpoint. Native V5 opening, rendering, refresh, companion-link behavior and provider publication remain **unverified**. The earlier Power BI `FiveYearBridge` cyclic-reference refresh report is unresolved; the later populated screenshot does not establish successful full refresh. All semantic members remain unchanged, so no speculative query repair was made. Next: verify fresh V5 copies in Desktop, resolve any reproducible refresh defect, replace the existing provider reports and check the three editions through nwags.com before calling the release complete.
+The successful Power BI refresh closes the refresh check by owner report. The cause of the earlier refresh errors remains unverified. The next checkpoint for this metadata patch is review and verification of the deployed scope copy through GitHub Pages.
 
 ## Prior milestone — executive implementation guide, November 30, 2026
 

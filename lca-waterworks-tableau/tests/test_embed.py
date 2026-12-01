@@ -43,8 +43,8 @@ class EmbedContracts(unittest.TestCase):
         self.assertNotIn('noindex', self.html)
         self.assertNotIn('connection pending', self.html.lower())
         self.assertIn('data-publication-state="embedded"', self.html)
-        self.assertIn('12 dashboards + arithmetic audit', self.html)
-        self.assertIn('13 visible tabs', self.html)
+        self.assertIn('18 dashboards + arithmetic audit', self.html)
+        self.assertIn('19 visible tabs', self.html)
         self.assertIn('independently selectable comparator', self.html)
         self.assertIn('Overview retains', self.html)
         self.assertNotIn('Additional views are still planned', self.html)
@@ -75,7 +75,7 @@ class EmbedContracts(unittest.TestCase):
         links = [a['href'] for t, a in Elements(text).items if t == 'a' and a.get('class') == 'waterworks-edition']
         self.assertEqual(links, ['lca-waterworks/','lca-waterworks-powerbi/','lca-waterworks-tableau/'])
         self.assertIn('Three online versions', text)
-        self.assertIn('Twelve dashboards plus an arithmetic audit', text)
+        self.assertIn('18 dashboards plus an arithmetic audit worksheet, totaling 19 visible tabs', text)
         self.assertNotIn('Initial Overview and Financing edition', text)
         self.assertIn('grid-template-columns: minmax(0, 1fr)', text)
 

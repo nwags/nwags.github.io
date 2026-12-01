@@ -69,7 +69,7 @@ class NavigationTests(unittest.TestCase):
         self.assertEqual(page.params['tabs'], 'yes')
         self.assertEqual(page.params['toolbar'], 'yes')
         self.assertNotIn('Additional views are still planned', text)
-        self.assertIn('12 dashboards + arithmetic audit', text)
+        self.assertIn('18 dashboards + arithmetic audit', text)
 
 if __name__ == '__main__':
     unittest.main()

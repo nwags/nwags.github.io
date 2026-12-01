@@ -1,6 +1,45 @@
 # Project state
 
-## Current milestone — executive implementation guide, November 30, 2026
+## Current milestone — analytical driver guidance, November 30, 2026
+
+### Intent
+
+Repository `nwags/nwags.github.io`; branch `work/lca-analytical-guidance-20261130`; baseline `49fababc3d8a2d652908912d230f67e0ac648f05` (merged PR #10). The owner authorized implementation across the JavaScript, Power BI and Tableau editions, including upstream drivers and trend decomposition alongside the previously discussed analytical methods. The audience remains executive decision support. The latest release is complete only after all three editions are created, verified and published.
+
+### Completed
+
+- Canonical `content/analytical-guide.json` generates `analysis.html` and a driver-analysis link on each edition host. The executive companion also links to the analysis guide. The website adds two worked pathways, a question-to-method comparison, sources and a printable commissioning brief.
+- Three new native pages are **00 Driver pathways**, **00 Analytical methods**, and **00 Validate & decide**. They sit between Demand drivers and Strategy to execution. All prior guides remain and Overview is first/default.
+- V5 candidates contain **18 Power BI pages** and **18 Tableau dashboards plus the standalone acceptance worksheet (19 visible tabs)**. Published native scope remains V3 until replacement is confirmed. Provider identities and live-count copy are unchanged.
+- The guide distinguishes upstream influences from squared/interaction terms, statistical decomposition from causal explanation, prediction from intervention, and hypothetical scenarios from fitted impulse responses. It maps supported annual changes to existing receipt/payment controls and identifies required evidence and management follow-up.
+
+### Verification observed
+
+- Independent semantic review corrected the purchased-process-water identity, total/direct-effect language, IRF identification, forecast-input timing and exact control mapping. Official MSTL and EPA wet-weather sources were added. The two final phrasing clarifications were applied; no broader financial changes were made.
+- All five generated HTML outputs are current. All 61 local links/fragments in the new companion resolve; 30 IDs are unique and there is one H1. Essential native-page copy is present in the web guide.
+- Removing only the new analysis callout recovers each host's baseline HTML byte-for-byte. Removing only the navigation link recovers the executive companion. All 47 other tracked edition files outside the intended generator/docs changes are byte-identical, including financial data, application/chart modules and provider integration.
+- Existing checks passed: 38 financial/chart tests, six Power BI host tests and twelve Tableau host/navigation tests. Whitespace checks passed. No new model tests or numerical features were introduced.
+- Cloud Chrome rendered the guide and successfully followed its link from all three hosts. Desktop width 1348 px and narrow frame content widths 375/753 px had no horizontal page overflow. The small view uses one-column cards with 16 px body text; the comparison table scrolls within its labeled, keyboard-focusable region. Print pagination remains unverified.
+- V5 Power BI: all 34 changed/added documents pass vendor JSON schemas; all 163 prior visuals and 31 semantic-model members are byte-identical to V4. Only page-order metadata changes outside the additions.
+- V5 Tableau: removal of the inserts recovers V4 workbook XML byte-for-byte and canonically. All 37 worksheets, 345 calculations, four parameters, 19 Hyper extracts and 19 CSVs are preserved. The comparative XSD check retains the same pre-existing workbook-root diagnostic; it is not a clean full-schema certificate.
+- All 30 new native text blocks pass measured-font, bounds and overlap checks. The three 1280 px layout proxies were visually reviewed at heights 1140, 1240 and 1140 px. All eight outputs match an independent rebuild byte-for-byte. Proxies do not establish native Desktop rendering.
+
+### Exact native checkpoint
+
+Shared content SHA-256: `0ca1d523862ca19afb1064a58445dfb5807c349a6b8eb3e8edd4e6b0e2d3f608`.
+
+- Power BI candidate: `WaterWorks_ScenarioExplorer_v09_AnalyticalGuide_V5_Candidate.zip`; SHA-256 `15d24d40a197987a3f91cf955666611767c421115391dde8b7ad5fc3ae92af8e`.
+- Tableau candidate: `WaterWorks_Tableau_T02a_AnalyticalGuide_V5_Candidate.twbx`; SHA-256 `063fcc91f4835e1f5a673df13b777ba81d648bed8c937dd1c666ee5b43ebb0c1`.
+
+### Deviation, risks and next objective
+
+Model 0.2.0, scenario schema 2.0, all 33 cases, annual 2027–2031 resolution, separate funds and the November 7, 2026 financial cutoff are preserved. No statistical model is fitted and no operational/employee records are added. General method references support the guidance only.
+
+The website source is ready for the authorized publication workflow; deployment evidence is separate from this source checkpoint. Native V5 opening, rendering, refresh, companion-link behavior and provider publication remain **unverified**. The earlier Power BI `FiveYearBridge` cyclic-reference refresh report is unresolved; the later populated screenshot does not establish successful full refresh. All semantic members remain unchanged, so no speculative query repair was made. Next: verify fresh V5 copies in Desktop, resolve any reproducible refresh defect, replace the existing provider reports and check the three editions through nwags.com before calling the release complete.
+
+## Prior milestone — executive implementation guide, November 30, 2026
+
+The following source-preparation record is historical. PR #10 subsequently merged at `49fababc3d8a2d652908912d230f67e0ac648f05`; Pages run [46528166195](https://github.com/nwags/nwags.github.io/actions/runs/46528166195) succeeded and the companion, stylesheet and three hosts matched source. The owner's November 30 screenshots established visual review of all six new V4 native guide views. Native V4 publication was not confirmed, and the Power BI refresh outcome remained unresolved. V5 carries those guides forward.
 
 ### Intent
 

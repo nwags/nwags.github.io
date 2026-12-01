@@ -1,4 +1,4 @@
-"""Render shared guidance into the three static hosts and executive guide.
+"""Render shared guidance into the three static hosts and companion guides.
 
 Only text/navigation differs by edition. No financial inputs or provider URLs
 are generated here. Run with --check to check that committed pages are current.
@@ -8,12 +8,15 @@ from html import escape
 import json
 from pathlib import Path
 import re
+from analytical_guide import render_analytical_callout, render_analytical_guide
 
 ROOT = Path(__file__).resolve().parents[2]
 START = '<!-- BEGIN SHARED DECISION GUIDE -->'
 END = '<!-- END SHARED DECISION GUIDE -->'
 EXECUTIVE_GUIDE_DATA = ROOT / 'lca-waterworks/content/executive-guide.json'
 EXECUTIVE_GUIDE_PAGE = ROOT / 'lca-waterworks/strategy.html'
+ANALYTICAL_GUIDE_DATA = ROOT / 'lca-waterworks/content/analytical-guide.json'
+ANALYTICAL_GUIDE_PAGE = ROOT / 'lca-waterworks/analysis.html'
 
 STAGES = [
     ('Observe', 'Find a trend, change or financial pressure in the evidence.'),
@@ -137,7 +140,7 @@ def walkthroughs(edition):
       ],
     }
 
-def demand_pathways(edition):
+def demand_pathways(edition, analytical_callout):
     """Explanatory pathways only: do not supply or change model assumptions."""
     base = '' if edition == 'javascript' else '../lca-waterworks/'
     def control(fragment, label):
@@ -149,7 +152,7 @@ def demand_pathways(edition):
     return f'''<section class="ww-demand" id="demand-drivers" aria-labelledby="ww-demand-title">
 <div class="ww-question-heading"><h2 id="ww-demand-title">What drives water use?</h2><p>Ask what could cause the change before choosing a scenario.</p></div>
 <p class="ww-demand-intro">Follow a possible explanation through evidence, an explicit demand assumption and a business decision. These are hypotheses to investigate, not findings about LCA or a fitted demand forecast.</p>
-{prepared}<div class="ww-questions">
+{prepared}{render_analytical_callout(analytical_callout, base)}<div class="ww-questions">
 <details class="ww-pathway" name="demand-pathway" id="industrial-demand-pathway"><summary>What could change industrial demand?</summary><div class="ww-path-body">
 <div class="ww-cause-grid">
 <article><h3>Activity and production mix</h3><p>Could customer orders, operating hours, a change in products, expansion, closure or a shutdown explain the change?</p><p><strong>Check:</strong> matched-period output, operating schedules and documented facility events alongside purchased water.</p><p><strong>Decision to investigate:</strong> revise the demand outlook, assess customer concentration, or review the timing of capacity investment.</p></article>
@@ -307,7 +310,7 @@ def render_executive_guide(guide):
 <header class="strategy-header"><div class="strategy-bar">
 <a class="strategy-brand" href="./">WaterWorks</a>
 <nav class="strategy-editions" aria-label="Dashboard editions">
-<a href="./">JavaScript planner</a><a href="../lca-waterworks-powerbi/">Power BI report</a><a href="../lca-waterworks-tableau/">Tableau dashboard</a>
+<a href="./">JavaScript planner</a><a href="../lca-waterworks-powerbi/">Power BI report</a><a href="../lca-waterworks-tableau/">Tableau dashboard</a><a href="analysis.html">Driver analysis guide</a>
 </nav>
 </div></header>
 <main class="strategy-main" id="main" tabindex="-1">
@@ -366,7 +369,7 @@ def render_executive_guide(guide):
 '''
 
 
-def render(edition, executive_callout):
+def render(edition, executive_callout, analytical_callout):
     base = '' if edition == 'javascript' else '../lca-waterworks/'
     report = '#division-picker' if edition == 'javascript' else ('#report-title' if edition == 'powerbi' else '#tableau-report')
     mode = ('<strong>In this edition:</strong> change assumptions, compare scenarios and search a finite family of rate paths.' if edition == 'javascript' else '<strong>In this edition:</strong> filter and compare 33 prepared division/scenario cases. Use the <a href="../lca-waterworks/">JavaScript planner</a> for new assumptions and finite rate-path searches.')
@@ -398,7 +401,7 @@ def render(edition, executive_callout):
 <p class="ww-loop">This is an iterative analytical workflow. A pattern suggests a question; it does not prove a cause. Monitoring describes the next evidence cycle, not a live data feed in this demonstration.</p></details></div>
 <div class="ww-question-heading" id="business-questions"><h2>Start with a business question</h2><p>Open a pathway for the drivers, report steps and decisions it can inform.</p></div>
 <div class="ww-questions">{''.join(questions)}</div>
-{demand_pathways(edition)}
+{demand_pathways(edition, analytical_callout)}
 <p class="ww-footnote">Keep observed evidence, hypotheses, scenario assumptions and recommended actions distinct. <a href="{base}model.html#decision-record">Use a short decision record</a> to carry the analysis into a review. Evidence cutoff: November 7, 2026; the approved 2027 budget and proposed 2027 tariff inputs retain their stated status.</p>
 </section>
 {END}'''
@@ -408,13 +411,15 @@ def main():
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     guide = json.loads(EXECUTIVE_GUIDE_DATA.read_text(encoding='utf-8'))
-    outputs = {EXECUTIVE_GUIDE_PAGE: render_executive_guide(guide)}
+    analytical = json.loads(ANALYTICAL_GUIDE_DATA.read_text(encoding='utf-8'))
+    outputs = {EXECUTIVE_GUIDE_PAGE: render_executive_guide(guide),
+               ANALYTICAL_GUIDE_PAGE: render_analytical_guide(analytical)}
     for folder, edition in [('lca-waterworks', 'javascript'), ('lca-waterworks-powerbi', 'powerbi'), ('lca-waterworks-tableau', 'tableau')]:
         path = ROOT / folder / 'index.html'
         text = path.read_text(encoding='utf-8')
         if START not in text or END not in text:
             raise ValueError(f'Missing guidance markers: {path}')
-        updated = render(edition, guide['callout'])
+        updated = render(edition, guide['callout'], analytical['callout'])
         outputs[path] = re.sub(re.escape(START) + '.*?' + re.escape(END), lambda _: updated, text, flags=re.S)
     for path, updated in outputs.items():
         name = path.relative_to(ROOT)

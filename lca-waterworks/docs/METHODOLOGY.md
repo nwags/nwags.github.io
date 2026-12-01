@@ -165,6 +165,16 @@ Exports contain schema 2.0, model 0.2.0, cutoff, exact `dataRevision` SHA-256 fi
 The equations can be reproduced in Excel or a Power BI semantic model. Preserve signed cash categories, fund boundaries, proposed/adopted status, the project conflict, cents rounding and explicit assumptions before comparing outputs. [MODEL_REVIEW.md](MODEL_REVIEW.md) and [STATE.md](STATE.md) hold observed validation; this methodology does not claim checks that have not run.
 
 
+## Analytical guidance versus implemented calculations
+
+The [driver analysis companion](../analysis.html) describes upstream driver hypotheses, trend/seasonal decomposition, OLS and other regression, Box–Jenkins/dynamic regression, Granger tests, VAR/VECM and impulse responses. These are options for appropriately supported investigations; this release fits none of them. It preserves the annual financial engine, all numerical inputs, model 0.2.0, scenario schema 2.0 and the 33 prepared division/scenario cases.
+
+Description, prediction and intervention effects are different analytical objectives. Decomposition separates statistical components; regression estimates conditional relationships under a specification; Granger tests assess added lagged predictive information. Causal interpretation requires an identification argument beyond a fitted coefficient, predictive test, common trend or orthogonalized shock. The guide records the data and assumptions that would be required, including integration/cointegration for an appropriate VECM and identifying restrictions for structural impulse responses.
+
+Upstream effects must be reconciled to the model's existing scope. Account growth affects exposed fixed receipts; total-volume growth affects usage and add-ons and includes the account effect once. The industrial adjustment repeats a level shock in each modeled year; it is not an estimated impulse response or a dated shutdown/recovery. The native Cost pressure preset bundles several assumptions, while JavaScript Extra annual O&M growth is an aggregate recurring-growth adjustment beginning in 2028. Neither isolates an electricity event. Evidence already represented by a baseline or another control must not be added again.
+
+Shared copy is maintained in `content/analytical-guide.json` and rendered with `scripts/build-decision-guide.py`. The same essential copy is inserted in the native candidates; the website adds extended examples, a method comparison and a commissioning brief. Sources and observed validation belong in the guide and STATE.md, respectively.
+
 ## Annual time resolution
 
 The financial engine advances in annual steps for 2027–2031, separately for each reporting division. The source snapshot assembles annual 2027 budget cash schedules, annual capital/financing schedules and selected annual historical evidence from the 2025 ACFR. This reflects the evidence assembled and the scope chosen for this demonstration; it does not establish that LCA lacks monthly or quarterly records.

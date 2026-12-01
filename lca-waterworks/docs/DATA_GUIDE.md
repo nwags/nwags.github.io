@@ -126,6 +126,16 @@ Monthly usage and operational records can help distinguish seasonality or a date
 
 General background: [EPA Lean & Water Toolkit, Chapter 2](https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2) distinguishes production from water intensity and explains facility water uses; [EPA WaterSense: When it's Hot](https://www.epa.gov/watersense/when-its-hot) describes weather and outdoor use. These sources support investigation design, not LCA-specific estimates. The financial evidence cutoff remains November 7, 2026.
 
+## Evidence for upstream drivers and analytical methods
+
+The [driver analysis guide](../analysis.html) extends the demand pathways to upstream influences on production, accounts, energy use, treatment loads and reactive maintenance. Each is an investigation hypothesis. Keep purchased customer water, utility wholesale purchases, self-supply, reuse, billed volume, sewer flow and pollutant mass distinct. Align operating events and meter/billing periods before treating a relationship as an early-warning signal or a causal effect.
+
+Selected annual 2016–2025 history and the 33 prepared scenario cases do not constitute a monthly estimation dataset. The five modeled years are outputs, not additional historical observations. Seasonal decomposition requires observations at a frequency that resolves the proposed season; dividing annual totals does not supply them. Statistical methods in the guide are proposed analyses, not estimators implemented by the dashboard.
+
+Commission records should specify the decision, outcome, population, dates, sources, units, competing explanations, lags, permitted environment and evidence owner. A prediction task needs validation at later forecasting origins with information available at each origin. An intervention claim also needs a credible identification design. A total effect allows intermediate drivers to respond; conditioning on one can remove the pathway of interest. Preserve this distinction when interpreting regression, Granger tests or dynamic-system responses.
+
+The companion contains method-specific primary references, two worked analytical pathways and a printable commissioning brief. Its general methods references do not revise the November 7, 2026 financial evidence cutoff. Use supported evidence to reconcile annual assumptions to the existing receipt and payment definitions, then connect the management response to the [executive implementation guide](../strategy.html).
+
 ## How to use priors responsibly
 
 For each uncertain driver, store the parameter, unit, central assumption, plausible range, source or judgement, applicable period, dependencies, reviewer and validation status. Start with deterministic scenarios when the data do not support a distribution. A range is not a 90% interval unless there is a defensible probability model behind it.

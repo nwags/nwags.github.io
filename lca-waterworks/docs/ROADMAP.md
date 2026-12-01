@@ -1,6 +1,20 @@
 # Staged delivery plan
 
-## Current milestone — executive implementation guidance
+## Current milestone — analytical driver guidance across three editions
+
+Extend the existing demand and executive guides with upstream driver pathways, statistical method selection, and validation-to-decision guidance. The owner authorized proceeding with all three editions. These are instructions for commissioning and using analysis; the release adds no fitted estimator, financial assumption, scenario or operational data feed.
+
+### Deliverable and acceptance
+
+1. Maintain one shared `content/analytical-guide.json` source for three native pages and the full `analysis.html` companion. Cover upstream influences, trend/seasonal decomposition, OLS and alternatives, Box–Jenkins/dynamic regression, Granger tests, VAR/VECM, impulse responses and credible intervention designs.
+2. Distinguish description, prediction and causal effects. State data requirements, lag/integration/identification assumptions, diagnostics and time-based validation. Reconcile supported annual assumptions to existing controls without double counting.
+3. Preserve all existing financial data, model behavior, prepared cases, provider identities and executive guidance. Insert **00 Driver pathways**, **00 Analytical methods**, and **00 Validate & decide** after Demand drivers and before Strategy to execution; retain Overview first/default.
+4. Complete focused semantic, static, archive, schema, layout and browser checks. Native V5 opening/rendering, the prior Power BI refresh issue and provider publication require Desktop evidence. Existing V3 acceptance and V4 executive-page visual review need not be repeated without a defect.
+5. Publish reviewed website guidance through the existing GitHub Pages workflow. Retain published native V3 count descriptions until the V5 replacements and their nwags.com checks are confirmed. Complete-release status requires all three editions to be created, verified and published.
+
+The generator's `--check` mode covers both companions and all three hosts. Native candidates now contain 18 Power BI pages and 18 Tableau dashboards plus the standalone acceptance worksheet; package artifacts and reproducible native builders remain outside this public repository. STATE.md records current verification and handoff boundaries.
+
+## Prior milestone — executive implementation guidance
 
 The executive team needs a practical way to turn the six strategic priorities and dated initiative plan into outcomes, measures, procedures, owners, resources and management decisions that employees can act on. The owner's clarification establishes executive decision support as the audience. The guide is illustrative; actual targets, procedures, ownership and performance require authorized internal evidence and governance.
 

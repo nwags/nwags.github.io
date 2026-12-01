@@ -1,0 +1,144 @@
+{
+  "title": "Investigate drivers before changing the plan",
+  "subtitle": "An executive guide to upstream drivers, analytical methods and the evidence needed to turn an explanation into a decision.",
+  "audience": "Commissioning analysis · executive decision support",
+  "status": "These are proposed investigations, not measured LCA findings. The dashboards do not fit statistical models or establish causal effects. Their annual financial calculations and prepared scenarios retain their stated scope.",
+  "callout": {
+    "title": "What drives the drivers?",
+    "text": "Trace upstream influences, separate trend from seasonality, and choose methods for description, prediction or an intervention question. The companion guide explains the evidence and validation each analysis needs.",
+    "link_label": "Open the driver analysis guide"
+  },
+  "sources": [
+    {"id": "epa-water", "title": "EPA · Lean & Water Toolkit, chapter 2", "url": "https://www.epa.gov/sustainability/lean-water-toolkit-chapter-2", "locator": "Water use in industrial operations", "supports": "General production, process and water-efficiency mechanisms; no LCA-specific estimates."},
+    {"id": "epa-weather", "title": "EPA WaterSense · When It’s Hot", "url": "https://www.epa.gov/watersense/when-its-hot", "locator": "Weather and outdoor water use", "supports": "Weather and irrigation as hypotheses to investigate."},
+    {"id": "usgs-industrial", "title": "USGS · Industrial Water Use", "url": "https://www.usgs.gov/mission-areas/water-resources/science/industrial-water-use", "locator": "Industrial uses and sources of supply", "supports": "Distinguishing purchased water from self-supplied water and industrial process uses."},
+    {"id": "epa-energy", "title": "EPA · Ensuring a Sustainable Future: An Energy Management Guidebook for Wastewater and Water Utilities", "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1003Y1G.TXT", "locator": "Energy assessment and operating improvements", "supports": "Investigating pumping, treatment, equipment efficiency, energy use and utility charges separately."},
+    {"id": "epa-assets", "title": "EPA · Reference Guide for Asset Management Tools", "url": "https://www.epa.gov/sites/default/files/2020-06/documents/reference_guide_for_asset_management_tools_2020.pdf", "locator": "Asset condition, criticality and risk", "supports": "Condition and failure consequences as inputs to asset decisions."},
+    {"id": "epa-peak-flows", "title": "EPA · Peak Flows at Sewage Treatment Plants", "url": "https://www.epa.gov/npdes/peak-flows-sewage-treatment-plants", "locator": "Wet-weather infiltration, inflow and treatment", "supports": "Rainfall-related sewer flows and their implications for treatment operations."},
+    {"id": "fpp-decomposition", "title": "Hyndman & Athanasopoulos · Forecasting: Principles and Practice, time series decomposition", "url": "https://otexts.com/fpp3/decomposition.html", "locator": "Trend-cycle, seasonal and remainder components", "supports": "Exploratory decomposition; statistical components are not causal explanations."},
+    {"id": "statsmodels-mstl", "title": "statsmodels · Multiple Seasonal-Trend Decomposition using LOESS", "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.MSTL.html", "locator": "MSTL and its authors’ method reference", "supports": "Decomposition with more than one seasonal period."},
+    {"id": "fpp-regression", "title": "Hyndman & Athanasopoulos · Time series regression models", "url": "https://otexts.com/fpp3/regression.html", "locator": "Regression specification, predictors and diagnostics", "supports": "Conditional relationships and regression forecasting."},
+    {"id": "fpp-dynamic", "title": "Hyndman & Athanasopoulos · Dynamic regression models", "url": "https://otexts.com/fpp3/dynamic-regression.html", "locator": "Predictors with ARIMA errors", "supports": "Combining explanatory variables with serial dependence."},
+    {"id": "nist-box-jenkins", "title": "NIST/SEMATECH · Box–Jenkins Models", "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc445.htm", "locator": "Identification, estimation and diagnostic checking", "supports": "The Box–Jenkins workflow and ARIMA time-series modeling."},
+    {"id": "statsmodels-granger", "title": "statsmodels · Granger causality tests", "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.grangercausalitytests.html", "locator": "Lagged predictive restrictions", "supports": "Testing incremental lagged predictive information, conditional on the tested specification."},
+    {"id": "statsmodels-var", "title": "statsmodels · Vector Autoregressions", "url": "https://www.statsmodels.org/stable/vector_ar.html", "locator": "Stationarity, model analysis and impulse responses", "supports": "VAR requirements and the dependence of orthogonalized impulse responses on identification and ordering."},
+    {"id": "statsmodels-vecm", "title": "statsmodels · Vector Error Correction Model", "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.vector_ar.vecm.VECM.html", "locator": "Error-correction representation and cointegration rank", "supports": "VECM structure for an appropriately specified cointegrated system."},
+    {"id": "pearl-causal", "title": "Judea Pearl · Causal Inference in Statistics: An Overview", "url": "https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf", "locator": "Causal diagrams, intervention and direct/indirect effects", "supports": "Why causal claims require an identification argument and why conditioning on an intermediate variable changes the question."},
+    {"id": "water-price", "title": "Olmstead, Hanemann & Stavins · Water Demand Under Alternative Price Structures", "url": "https://www.nber.org/papers/w13573", "locator": "Residential demand and nonlinear tariff structures", "supports": "The difficulty of estimating price response when marginal prices and quantities are jointly determined by a block tariff."},
+    {"id": "fpp-validation", "title": "Hyndman & Athanasopoulos · Time series cross-validation", "url": "https://otexts.com/fpp3/toolbox.html#time-series-cross-validation", "locator": "Rolling forecasting origins", "supports": "Testing forecasts against observations held out in time."},
+    {"id": "project-data", "title": "WaterWorks · Data guide", "url": "https://github.com/nwags/nwags.github.io/blob/main/lca-waterworks/docs/DATA_GUIDE.md", "locator": "Dataset scope and annual versus subannual analysis", "supports": "The evidence assembled for this demonstration and its remaining data requirements."}
+  ],
+  "pages": [
+    {
+      "native_id": "UpstreamDrivers",
+      "tab": "00 Driver pathways",
+      "id": "upstream-drivers",
+      "title": "1. Trace what drives the drivers",
+      "intro": "Start with a decision and a proposed pathway: upstream influence → operating driver → volume or cost → financial consequence. Here, second-order means an influence acting through another driver; it does not mean a squared regression term. Each pathway below is a hypothesis to test with aligned records.",
+      "cards": [
+        {"title": "Industry: orders, output and intensity", "paragraphs": ["Orders, product mix, operating hours or a shutdown may change production. Production, process efficiency, cooling, reuse and supply choices may then change purchased water. Match production and operating records to customer meter periods before interpreting a change in billed gallons."]},
+        {"title": "Homes: accounts and use per account", "paragraphs": ["Housing completions, occupancy and local employment may affect active accounts or household composition. Weather, irrigation, fixtures, leaks and prices may affect use per account. Check housing, account and meter records together; a reported unit served is not automatically a billing account."]},
+        {"title": "Energy: prices and physical work", "paragraphs": ["Investigate two routes: energy tariffs change the price of electricity; pumped volume, head, friction and equipment efficiency change energy use. Inspect kWh, peak demand, tariff terms and operating logs. Gallons alone cannot explain the full electricity bill."]},
+        {"title": "Wastewater: flow and treatment load", "paragraphs": ["Test whether industrial processes or pretreatment change pollutant loads, and whether rainfall and sewer condition change infiltration or inflow. Align flow, concentration, process and weather records. Billed water, sewer flow and pollutant mass describe different quantities."]},
+        {"title": "Assets: condition and reactive work", "paragraphs": ["Condition, operating stress, inspection and maintenance may affect failures, leaks and emergency work. Link asset and work-order histories to service consequences, labor and materials. Examine failure risk and consequence before proposing a maintenance or replacement response."]},
+        {"title": "Choose the scope and the lever", "paragraphs": ["Separate customer purchases from utility wholesale purchases, self-supply and reuse. Check meter changes, estimates, billing dates and reclassifications. Identify the external signal management can monitor and the process, contract or resource decision management can influence."]}
+      ],
+      "closing_title": "Reconcile the pathway before modeling it",
+      "closing": "Use identities such as class gallons = active accounts × mean gallons per account, with matching periods and scope. Purchased water can be separated into output × purchased process water per unit plus other purchased uses. These identities organize evidence; they do not establish the cause of a change. Preserve alternative explanations and avoid counting the same pathway twice.",
+      "source_ids": ["epa-water", "epa-weather", "usgs-industrial", "epa-energy", "epa-assets", "epa-peak-flows", "project-data"]
+    },
+    {
+      "native_id": "AnalyticalMethods",
+      "tab": "00 Analytical methods",
+      "id": "analytical-methods",
+      "title": "2. Match the method to the question",
+      "intro": "Decide whether the task is to describe a pattern, predict a future value or estimate the effect of an intervention. Begin with a simple benchmark. These methods are options to commission when the data support them; none is fitted inside these dashboards.",
+      "cards": [
+        {"title": "Trend and seasonal decomposition", "paragraphs": ["Use STL to explore trend-cycle, seasonality and remainder; consider MSTL for multiple seasonal periods in sufficiently frequent data. Logs may suit positive series with proportional variation. A remainder is not automatically random noise, and seasonal adjustment is not weather adjustment. Annual totals cannot recover within-year seasonality."]},
+        {"title": "OLS and other regression models", "paragraphs": ["Use multiple ordinary least squares regression for conditional associations with appropriate controls and diagnostics. Consider panel, nonlinear, count or other models when the outcome and sampling structure require them. Specify lags and interactions from the question. A significant coefficient alone does not identify a cause; block-tariff price response needs special care."]},
+        {"title": "Box–Jenkins and dynamic regression", "paragraphs": ["Use the identify–estimate–check workflow for ARIMA or seasonal ARIMA benchmarks. Add lagged operating or weather predictors through dynamic regression with ARIMA errors when warranted. Inspect residual dependence and test forecasts on later periods. Forecasting with predictors also requires future predictor values or explicit scenarios."]},
+        {"title": "Granger predictive tests", "paragraphs": ["Ask whether past values of one series add predictive information beyond the lags and variables already included. Check integration, seasonality, lag choice and stability. The result is conditional predictive evidence, not proof that changing the variable would change water demand or cost."]},
+        {"title": "VAR and error correction", "paragraphs": ["Consider VAR for an adequately observed system of interdependent series after addressing stationarity. Consider VECM only when integration properties, a plausible long-run relationship and cointegration evidence support it. Justify rank, lags and deterministic terms; check breaks. A common upward trend is not sufficient."]},
+        {"title": "Impulse response functions", "paragraphs": ["Describe a fitted dynamic model’s response to a specified shock, with size, units, horizon and uncertainty. Distinguish responses to reduced-form innovations from responses to structurally identified shocks. Recursive or Cholesky orthogonalization depends on variable ordering; a causal interpretation needs defensible identification. The prepared Industrial demand −20% case is a scenario, not an estimated impulse response."]}
+      ],
+      "closing_title": "Complexity has to earn its place",
+      "closing": "Choose the smallest model that answers the decision question and survives diagnostics and validation. A good forecast can use a noncausal signal; an intervention recommendation needs a defensible causal design. More model names, higher fit or smaller p-values do not resolve missing evidence.",
+      "source_ids": ["fpp-decomposition", "statsmodels-mstl", "fpp-regression", "fpp-dynamic", "nist-box-jenkins", "statsmodels-granger", "statsmodels-var", "statsmodels-vecm", "water-price", "pearl-causal"]
+    },
+    {
+      "native_id": "ValidateDecide",
+      "tab": "00 Validate & decide",
+      "id": "validate-decide",
+      "title": "3. Validate the analysis and decide",
+      "intro": "Commission a defined question, evidence owner, analysis and management response together. Preserve the distinction between an observed association, an early-warning signal, an estimated intervention effect and a hypothetical financial assumption.",
+      "cards": [
+        {"title": "Establish usable observations", "paragraphs": ["Align geography, class, units, meter periods and actual/estimated status. The assembled history includes selected annual 2016–2025 evidence; no consistent monthly operating series is ingested. The 33 prepared cases and five modeled years are outputs, not independent observations for estimating relationships. Never manufacture monthly evidence by dividing annual totals."]},
+        {"title": "Draw the proposed causal pathway", "paragraphs": ["Identify upstream influences, common causes, intermediate variables and feedback. A total effect allows intermediate drivers to respond; a controlled direct effect holds a specified intermediate driver fixed. Observational conditioning alone does not identify either effect and can remove the pathway of interest. Document the identification assumptions."]},
+        {"title": "Use a credible intervention design", "paragraphs": ["For a change in procedure, equipment or policy, consider a bounded pilot or a suitable comparison-based design. Address concurrent changes, selection, timing and spillovers. Before/after improvement alone does not establish cause. Use specialist review when a consequential causal claim depends on strong assumptions."]},
+        {"title": "Test stability and predictive value", "paragraphs": ["Use rolling forecasting origins and a simple benchmark for prediction. Fit transformations and decomposition within each training window to avoid future-data leakage. Inspect residual autocorrelation, variance, collinearity, integration and breaks as appropriate. Report uncertainty, sensitivity and failure conditions alongside fit statistics."]},
+        {"title": "Translate into the annual model", "paragraphs": ["Exposed account growth scales fixed receipts; Exposed total-volume growth scales usage and add-ons. Industrial usage shock adjusts their exposed industrial share at the same level each modeled year. Include account, industrial and price effects once. Check contracts and avoidable costs separately. Bundled Cost pressure does not isolate one cost."]},
+        {"title": "Name the decision and follow-up", "paragraphs": ["Record the owner, options, evidence gap, action trigger, resources and review date. Explain what would change the conclusion and what employees need to execute the response. Use approved aggregate evidence for the public project; detailed operational analysis belongs in the organization’s governed environment."]}
+      ],
+      "closing_title": "An analytical result needs a management handoff",
+      "closing": "Review the evidence with process owners, choose whether to act, pilot, monitor or obtain more data, and record why. Carry a supported annual assumption into the planner only when its scope and timing fit the available control. Connect the resulting decision to the executive guide’s metric, procedure, authority and review routine.",
+      "source_ids": ["project-data", "pearl-causal", "fpp-validation", "fpp-regression", "fpp-dynamic", "statsmodels-var"]
+    }
+  ],
+  "worked_examples": [
+    {
+      "id": "industrial-example",
+      "title": "Worked pathway: industrial orders to receipts",
+      "basis": "Illustrative analytical design; no customer response has been estimated.",
+      "fields": [
+        ["Question", "Would lower orders at an exposed industrial customer justify a revised annual receipt assumption or a concentration-risk response?"],
+        ["Evidence and timing", "Align orders, output, product mix, operating hours, process purchases, other uses and billed meter periods. Check reuse, supply changes, tariff exposure and contracts. Orders may lead output; meter readings and billing can lag consumption."],
+        ["Separate the effects", "A total effect of orders on purchases allows output, an intermediate driver, to respond. A controlled direct effect would hold output at a specified value. Comparing purchases at a fixed output mix is a conditional association unless an identification design supports a causal interpretation. Conditioning on output can block the pathway of interest."],
+        ["Analysis", "Start with output and intensity identities and plots. Fit a parsimonious lagged regression only if comparable observations support it. A Granger test may assess whether orders add predictive information; it cannot show that management can cause the predicted demand change."],
+        ["Planning handoff", "Reconcile purchases to the industrial share of the division’s exposed usage and add-on receipts. The Industrial share of exposed usage setting is a receipt-exposure proxy, not automatically a gallon share. Keep fixed receipts, nonretail contracts and independently evidenced cost savings separate. Industrial usage shock repeats the same level adjustment in each modeled year; a dated shutdown and recovery require a different time profile."],
+        ["Decision", "Assign billing and operations owners to validate exposure, compare the resulting annual cash paths, and set a trigger for revisiting the assumption when orders, output or contract evidence changes."]
+      ],
+      "source_ids": ["epa-water", "usgs-industrial", "pearl-causal", "statsmodels-granger"]
+    },
+    {
+      "id": "energy-example",
+      "title": "Worked pathway: an electricity expense increase",
+      "basis": "Illustrative analytical design; an expense increase alone does not establish inefficiency.",
+      "fields": [
+        ["Question", "Should the response concern procurement, pump operation, maintenance, equipment investment or a revised budget assumption?"],
+        ["Reconcile the bill", "Separate energy charges from peak-demand, fixed and other charges. Align billing periods with kWh, demand peaks and the applicable tariff. Compare expense changes with prices, volume pumped and operating conditions."],
+        ["Investigate physical work", "Treat volume, head, friction, pump efficiency and operating schedules as candidate mechanisms. For wastewater, inspect treatment load and aeration as well as flow. A lower kWh-per-gallon ratio is not directly comparable across materially different operating conditions."],
+        ["Analysis", "Use price–quantity reconciliation and operational plots first. With adequate frequent history, inspect trend, seasonality and breaks, then model energy use conditional on physical drivers. A pilot or comparison design is needed to estimate the effect of a proposed change."],
+        ["Planning handoff", "Reconcile costs already in the baseline. Native Cost pressure bundles O&M growth, capital spending and investment income. JavaScript Extra annual O&M growth changes aggregate recurring growth from 2028 while preserving 2027; it does not isolate electricity or represent a one-time spike. Extend the model before making a claim outside those control shapes."],
+        ["Decision", "Record the supported mechanism, feasible response, resource requirement and service-quality checks. Review realized energy use and cost with the process owner after implementation."]
+      ],
+      "source_ids": ["epa-energy", "fpp-decomposition", "fpp-regression", "pearl-causal"]
+    }
+  ],
+  "method_notes": {
+    "title": "Specify what each analysis can support",
+    "intro": "The selection depends on the decision, measurement frequency and number of informative observations. There is no universal sample-size rule that makes these methods valid. Multiple seasonal cycles, adequate variation, a parsimonious specification and stable definitions matter more than a method’s sophistication.",
+    "rows": [
+      ["Description and decomposition", "Plots, reconciled identities, STL; MSTL when more than one seasonal period is observable.", "Separate trend-cycle, seasonal variation and unusual movements. Investigate the remainder. For monthly data, recurring annual seasonality may be observable; annual totals cannot supply that pattern."],
+      ["Conditional association", "Multiple OLS regression; fixed-effects or hierarchical panels; generalized, nonlinear or additive models as appropriate.", "Use an outcome model that fits the measurement process. Panel methods can address some repeated-unit differences but do not eliminate changing confounding or reverse causality. Interactions describe conditional relationships; they are distinct from upstream causal pathways."],
+      ["Prediction with time dependence", "ARIMA/SARIMA; dynamic regression with ARIMA errors; justified distributed lags.", "Compare with naive or seasonal-naive forecasts and model correlated errors. Use predictor information available at each forecast origin, including forecasts or explicit scenarios for future values. Exclude realized future predictor values from forecast inputs during validation and propagate predictor uncertainty."],
+      ["Incremental predictive information", "Granger tests in an appropriately specified dynamic system.", "State the variables, information set, lag horizon and integration treatment. A test result can change when omitted information, breaks or lag choices change; predictive precedence alone is not an intervention effect."],
+      ["Joint dynamics and long-run relationships", "VAR for a suitable stationary representation; VECM for a supported cointegrated system.", "In the usual I(1) VECM setting, test integration and cointegration assumptions and justify the long-run mechanism. Short-run deviations can adjust toward a modeled long-run relation; cointegration does not establish a causal mechanism."],
+      ["Responses to a modeled shock", "Impulse response functions from a fitted dynamic model; structural responses require identification.", "Distinguish a reduced-form innovation from an identified structural shock. Document identifying restrictions, units, horizon and uncertainty. Recursive or Cholesky orthogonalization depends on variable ordering; statistical decomposition alone does not establish a causal shock."],
+      ["Effect of a management intervention", "A randomized pilot where feasible, or a justified interrupted time series, difference-in-differences or other causal design.", "Specify the counterfactual and design assumptions. Consider concurrent events and stable measurement; comparison-based designs need a credible untreated path. Statistical adjustment alone cannot guarantee that an intervention’s effect is identified."]
+    ],
+    "source_ids": ["fpp-decomposition", "statsmodels-mstl", "fpp-regression", "fpp-dynamic", "nist-box-jenkins", "statsmodels-granger", "statsmodels-var", "statsmodels-vecm", "pearl-causal", "fpp-validation"]
+  },
+  "commission": {
+    "title": "A brief for commissioning the analysis",
+    "intro": "Complete this record before selecting a complex model. Review the result with the accountable executive and process owner before changing a procedure, target or financial assumption.",
+    "fields": [
+      ["Decision and scope", "What decision could change? Name the division, population, process, period, outcome, units and owner."],
+      ["Proposed pathway", "What drives the immediate driver? Identify intermediate variables, common causes, competing explanations, lags and the management lever."],
+      ["Question and method", "Is the objective description, prediction or an intervention effect? State the simplest benchmark and why the proposed method is appropriate."],
+      ["Evidence and feasibility", "Name records, data owners, alignment checks, available history, missing evidence and the permitted analysis environment."],
+      ["Identification and validation", "State the assumptions required for the conclusion, time-based validation plan, diagnostics, uncertainty and what would invalidate the result."],
+      ["Annual-model translation", "Record the annual assumption, affected receipts or payments, exposure, timing and effects already counted. Confirm that the selected planning control represents it."],
+      ["Action and review", "Choose act, pilot, monitor or obtain evidence. Assign authority, resources, employee feedback, a review date and a trigger for revisiting the decision."]
+    ]
+  }
+}

@@ -1,6 +1,41 @@
 # Project state
 
-## Current milestone — V5 publication and scope reconciliation
+## Current milestone — V5.1 development and AI attribution
+
+### Intent
+
+Repository `nwags/nwags.github.io`; branch `work/lca-ai-credit-v5-1-20261130`; baseline `a38b59e6134a1fa97a4177566ce9bc55897d7fde` (merged PR #12). On November 30, 2026, the owner reported updating the LinkedIn post and authorized adding AI credit to the reports. This is a copy and attribution update to the accepted V5 release.
+
+### Completed
+
+- Canonical `content/development-credit.json` credits ChatGPT for substantial implementation code, report/guide text and validation scripts, and assistance with review. It credits Nicholas Wagner for direction, revisions, questioning assumptions, reviewing outputs and checking published dashboards. It also explains that the tools run without a live AI service.
+- The three edition hosts and both analytical/executive companions display a short credit linked to the full **Development and AI assistance** section in `guide.html#development`. The manual contents include that section. The generator now checks six HTML outputs.
+- Both V5.1 native candidates append the full credit and companion link to the existing **00 Purpose & decisions** view. No page or dashboard was added; Overview remains first/default. The page canvas is taller to accommodate the credit while retaining the existing content and positions.
+- The data guide and methodology clarify runtime independence from AI. The financial model, source data, prepared cases, evidence cutoff and provider URLs are preserved.
+
+### Verification observed
+
+- All six generated HTML outputs are current. Six Power BI host tests, twelve Tableau host/navigation tests and whitespace checks passed. The credit links resolve to the one manual anchor. Removing the attribution changes recovers the six baseline HTML files byte-for-byte; runtime code and styles are unchanged.
+- Power BI: only Purpose page height changes and one static textbox is added. All 193 existing visuals and 31 semantic-model members are byte-identical to V5. Both changed/added documents pass the Microsoft JSON schemas. The internal project remains `WaterWorks_ScenarioExplorer_v09.pbip`, with 18 pages.
+- Tableau: only the Purpose dashboard changes. All 37 worksheets, 345 calculations, four parameters, 19 Hyper extracts and 19 CSVs are preserved. There are still 18 dashboards plus the standalone acceptance worksheet, totaling 19 visible tabs. Reversing the attribution/height edits recovers the baseline XML byte-for-byte and canonically. Re-encoding the existing normalized coordinates changes decoded positions/heights by at most 0.0073 px.
+- Archive integrity and measured text/bounds checks passed. Both full-page layout proxies were visually reviewed. One independent rebuild matched all six outputs byte-for-byte. The comparative Tableau XSD check retains the same pre-existing workbook-root diagnostic; it is not a clean full-schema certificate.
+- Root integration review independently verified the exact allowed archive edits and preservation of the rest of each package. These checks establish package preservation, not native Desktop rendering or provider publication.
+
+### Native checkpoint and publication boundary
+
+- Power BI: `WaterWorks_ScenarioExplorer_v09_AICredit_V5_1_Candidate.zip`; SHA-256 `4da80a17e8e35ca1a250c89758ce2b8d8fd1a8d3abed651de55f0d3cfd14323f`.
+- Tableau: `WaterWorks_Tableau_T02a_AICredit_V5_1_Candidate.twbx`; SHA-256 `20607f4fee4e54b9a5480279fbe61062b6cc07089360014b113b9403bd7b498d`.
+- Shared credit SHA-256: `e2f00b8f80109266a6243fe16e390f6064be90a90a028d3ee23dc703ecc1f8b7`.
+
+Native packages, pinned V5 baselines, build scripts, vendor schema cache and layout review files are kept outside this public repository. The owner's V5 refresh/publication confirmation remains valid evidence for V5. V5.1 Desktop rendering and provider publication remain unverified until the owner checks the new credit and replaces the existing reports. Keep the Power BI project name and existing workspace/report identity; keep Tableau Public **WaterWorks — Overview and Financing**, URL identity `WaterWorksOverviewandFinancing/01Overview`.
+
+### State and next objective
+
+Attribution implementation and focused verification are complete. The website patch uses the existing GitHub Pages publication workflow; a source commit alone is not a deployment check. Native V5.1 is prepared for owner review/publication under the existing identities. The next native check is the appended credit on Purpose, followed by confirmation through the existing website links. This update introduces no numerical change and does not require repeating the full V5 financial review.
+
+## Prior milestone — V5 publication and scope reconciliation
+
+PR #12 merged at `a38b59e6134a1fa97a4177566ce9bc55897d7fde`. Pages run [46572950773](https://github.com/nwags/nwags.github.io/actions/runs/46572950773) succeeded. The scope-copy deployment recorded as the next checkpoint below is complete; the earlier preparation record follows.
 
 ### Intent
 

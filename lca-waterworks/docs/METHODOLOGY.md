@@ -160,7 +160,9 @@ The named central case uses the 2027 budget, project-table capital and 25% histo
 
 These scenarios are judgmental possibilities. No empirical probability of success, confidence interval or posterior is claimed. If scenario weights are displayed, they are assumed decision weights. Calibration would require consistent historical cash and billing aggregates, weather and activity data, project outturns, grant histories, structural-break annotations and out-of-sample validation.
 
-Exports contain schema 2.0, model 0.2.0, cutoff, exact `dataRevision` SHA-256 fingerprint, settings, assumptions, annual outputs, terminal exposures and source URLs. Import requires matching versions, cutoff and baseline fingerprint and recalculates results; older one-fund scenarios are not silently migrated. No AI service, server secret or production ERP is required. The synthetic connector remains a separate schema demonstration with its own supported fund scope; it is not evidence of production connectivity.
+Exports contain schema 2.0, model 0.2.0, cutoff, exact `dataRevision` SHA-256 fingerprint, settings, assumptions, annual outputs, terminal exposures and source URLs. Import requires matching versions, cutoff and baseline fingerprint and recalculates results; older one-fund scenarios are not silently migrated. The synthetic connector remains a separate schema demonstration with its own supported fund scope; it is not evidence of production connectivity.
+
+The tools run without a live AI service, server secret or production ERP. The project documents ChatGPT’s role during development in the [Development and AI assistance section](https://nwags.com/lca-waterworks/guide.html#development).
 
 The equations can be reproduced in Excel or a Power BI semantic model. Preserve signed cash categories, fund boundaries, proposed/adopted status, the project conflict, cents rounding and explicit assumptions before comparing outputs. [MODEL_REVIEW.md](MODEL_REVIEW.md) and [STATE.md](STATE.md) hold observed validation; this methodology does not claim checks that have not run.
 

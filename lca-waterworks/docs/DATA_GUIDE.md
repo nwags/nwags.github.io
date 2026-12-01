@@ -161,7 +161,7 @@ Named stresses and selectable scenario assumptions support decision exploration.
 
 Use **Export scenario** for a full settings snapshot and **Download table CSV** for annual results. Keep the JSON next to the CSV when reviewing outside the dashboard. CSV rows include model version and evidence cutoff, then numeric nominal-USD outputs, one row per year; rates are percentage points as displayed, `dscr` is a multiple, and `cashDays` is days. A JSON scenario is not a verified ERP import.
 
-The model is intentionally independent of ChatGPT. The formulas in [METHODOLOGY.md](METHODOLOGY.md) can be implemented in an Excel workbook, Power Query transformations and a Power BI semantic model. Match the same baseline reconciliation and financial invariant tests before comparing visual outputs. See [ERP_INTEGRATION.md](ERP_INTEGRATION.md) for canonical mappings and the production pathway.
+The model runs without ChatGPT or any live AI service. The formulas in [METHODOLOGY.md](METHODOLOGY.md) can be implemented in an Excel workbook, Power Query transformations and a Power BI semantic model. Match the same baseline reconciliation and financial invariant tests before comparing visual outputs. See [ERP_INTEGRATION.md](ERP_INTEGRATION.md) for canonical mappings and the production pathway.
 
 
 ## Time granularity and data availability

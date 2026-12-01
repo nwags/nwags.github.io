@@ -1,6 +1,19 @@
 # Staged delivery plan
 
-## Current milestone — analytical driver guidance across three editions
+## Current milestone — V5.1 development and AI attribution
+
+Add the same transparent development credit to all three editions, identifying ChatGPT's substantial code, prose and validation-script contributions and Nicholas Wagner's direction, review and publication checks. Keep runtime independence from AI explicit.
+
+### Deliverable and acceptance
+
+1. Maintain one `content/development-credit.json` source for the full manual credit and compact credits on all three hosts and both companions. Include the manual in the generator's six-output freshness check.
+2. Append the full credit to the existing native **00 Purpose & decisions** views. Retain all existing pages, visuals, data, calculations, prepared scenarios, Overview defaults and provider identities.
+3. Verify exact allowed archive edits, vendor schemas, measured text fit and layout proxies. Keep native Desktop rendering distinct from static validation; record the owner’s subsequent replacement/publication check.
+4. Publish website copy through the existing GitHub Pages workflow and verify the deployed credit. Prepare native replacements under the existing publication names; keep native packages and rebuild evidence outside the public repository.
+
+This is an attribution update. It adds no financial model feature or statistical estimator. The accepted V5 release and earlier owner-confirmed refresh/publication checks remain the baseline. STATE.md records candidate hashes, completed checks and current publication boundaries.
+
+## Prior milestone — analytical driver guidance across three editions
 
 Extend the existing demand and executive guides with upstream driver pathways, statistical method selection, and validation-to-decision guidance. The owner authorized proceeding with all three editions. These are instructions for commissioning and using analysis; the release adds no fitted estimator, financial assumption, scenario or operational data feed.
 
